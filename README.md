@@ -169,7 +169,7 @@ tables and headers cause trouble.
 | DOCX | JSZip with a zip-bomb guard, plus a small hardened XML reader |
 | Type | Inter and JetBrains Mono, self-hosted |
 | Quality | Vitest, oxlint, GitHub Actions CI |
-| Hosting | tools.iabd.dev (Cloudflare Pages), mirrored on GitHub Pages; static files only |
+| Hosting | tools.iabd.dev (Cloudflare Pages), static files only; the old GitHub Pages address redirects there |
 
 ## Getting started
 
@@ -198,8 +198,9 @@ any static host or sub-path: GitHub Pages, Netlify, Cloudflare Pages or an S3 bu
 
 ```
 ats-xray/
-├── .github/              CI, GitHub Pages deploy, issue and PR templates
+├── .github/              CI, GitHub Pages redirect deploy, issue and PR templates
 ├── docs/                 Architecture, ATS explainer, privacy, brand assets
+├── pages-redirect/       What GitHub Pages serves: a redirect to tools.iabd.dev/ats-xray
 ├── public/               Favicon, logo, social image, sample CVs
 ├── scripts/              Synthetic fixture generator for tests
 └── src/

@@ -8,10 +8,10 @@ are the most important issues this project can receive.
 
 | Version | Supported |
 | --- | --- |
-| 1.x (latest release, and the live site at `tools.iabd.dev/ats-xray`, mirrored at `abdullahafaq.github.io/ats-xray`) | Yes |
+| 1.x (latest release, and the live site at `tools.iabd.dev/ats-xray`) | Yes |
 | Anything older | No, please upgrade |
 
-Fixes ship to `main`. GitHub Pages redeploys automatically; tools.iabd.dev builds from `main` on its next deploy.
+Fixes ship to `main`. tools.iabd.dev builds from `main` on its next deploy.
 
 ## Reporting a vulnerability
 

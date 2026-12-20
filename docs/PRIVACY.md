@@ -47,8 +47,8 @@ If you use a shared or public computer, clear your history before you leave.
 ## Hosting
 
 The main copy is at [tools.iabd.dev/ats-xray](https://tools.iabd.dev/ats-xray/), served by
-Cloudflare Pages; a mirror stays on GitHub Pages at `abdullahafaq.github.io/ats-xray`. Like any
-web host, each receives standard technical information when your browser downloads the app's
+Cloudflare Pages. The old address on GitHub Pages (`abdullahafaq.github.io/ats-xray`) only
+redirects there. Like any web host, each receives standard technical information when your browser downloads the app's
 files (for example your IP address and browser user agent) and may log it for security and
 operations. That happens before your CV is ever involved, and neither host ever sees your CV or
 job ad. The app itself loads nothing from any other domain. See the
