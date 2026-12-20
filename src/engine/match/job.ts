@@ -73,11 +73,13 @@ function parseTitle(lines: string[], hits: Hit[]): string | undefined {
     const m = line.match(/^(?:job title|role|position|title)\s*[:\-–]\s*(.+)$/i)
     if (m?.[1]) return m[1].trim()
   }
+  const firstIndex = lines.findIndex((l) => l.trim())
+  const first = lines[firstIndex]?.trim()
+  const looksLikeTitle = !!first && first.split(/\s+/).length <= 8 && !headingContext(first) && !/[.!?]$/.test(first)
   const titleHit = hits.find((h) => entryKind(h.entry) === 'title')
-  if (titleHit) return titleHit.surface
-  const first = lines.find((l) => l.trim())?.trim()
-  if (first && first.split(/\s+/).length <= 8 && !headingContext(first) && !/[.!?]$/.test(first)) return first
-  return undefined
+  // A short first line that names a known role ("Graduate Data Engineer") is the title as written.
+  if (looksLikeTitle && (titleHit?.line === firstIndex || !titleHit)) return first
+  return titleHit?.surface
 }
 
 /** Repeated two- and three-word phrases that aren't taxonomy skills: the ad's own jargon. */
