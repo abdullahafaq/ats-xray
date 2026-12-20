@@ -1,1 +1,245 @@
 @import "tailwindcss";
+
+/*
+ * ATS X-Ray design tokens.
+ * Dark (radiograph lightbox) is the default; light mode is a clean paper look.
+ * Theme is chosen by [data-theme] on <html>, falling back to prefers-color-scheme.
+ */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --color-canvas: #05080d;
+  --color-surface: #0b121b;
+  --color-raised: #101a26;
+  --color-sunken: #070b11;
+  --color-line: rgb(150 190 230 / 0.09);
+  --color-line-strong: rgb(150 190 230 / 0.17);
+  --color-ink: #e7eef6;
+  --color-ink-2: #a3b2c3;
+  --color-ink-3: #6b7d91;
+  --color-accent: #7df9ff;
+  --color-accent-soft: rgb(125 249 255 / 0.1);
+  --color-accent-ink: #021216;
+  --color-critical: #ff5d6c;
+  --color-warning: #ffb547;
+  --color-info: #7aa7ff;
+  --color-pass: #5be49b;
+  --color-paper: #ffffff;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --animate-scan: scan 2.4s var(--ease-in-out-strong) infinite;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+
+  @keyframes scan {
+    0% { transform: translateY(0%); }
+    50% { transform: translateY(var(--scan-distance, 100%)); }
+    100% { transform: translateY(0%); }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+}
+
+/* Light palette: explicit choice, or system preference when nothing is stored. */
+@layer base {
+  [data-theme="light"] {
+    --color-canvas: #f4f6f9;
+    --color-surface: #ffffff;
+    --color-raised: #eef2f7;
+    --color-sunken: #e9eef4;
+    --color-line: rgb(15 35 65 / 0.09);
+    --color-line-strong: rgb(15 35 65 / 0.16);
+    --color-ink: #0b1622;
+    --color-ink-2: #45566a;
+    --color-ink-3: #718196;
+    --color-accent: #007f8c;
+    --color-accent-soft: rgb(0 127 140 / 0.09);
+    --color-accent-ink: #ffffff;
+    --color-critical: #d0263c;
+    --color-warning: #a65f00;
+    --color-info: #2d5fd3;
+    --color-pass: #13834b;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --color-canvas: #f4f6f9;
+      --color-surface: #ffffff;
+      --color-raised: #eef2f7;
+      --color-sunken: #e9eef4;
+      --color-line: rgb(15 35 65 / 0.09);
+      --color-line-strong: rgb(15 35 65 / 0.16);
+      --color-ink: #0b1622;
+      --color-ink-2: #45566a;
+      --color-ink-3: #718196;
+      --color-accent: #007f8c;
+      --color-accent-soft: rgb(0 127 140 / 0.09);
+      --color-accent-ink: #ffffff;
+      --color-critical: #d0263c;
+      --color-warning: #a65f00;
+      --color-info: #2d5fd3;
+      --color-pass: #13834b;
+      color-scheme: light;
+    }
+  }
+
+  :root {
+    color-scheme: dark;
+    --glow: 0 0 0 1px rgb(125 249 255 / 0.25), 0 0 24px -4px rgb(125 249 255 / 0.45);
+  }
+  [data-theme="light"] {
+    --glow: 0 0 0 1px rgb(0 127 140 / 0.3), 0 6px 20px -8px rgb(0 127 140 / 0.35);
+  }
+
+  html {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01", "ss03";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    min-height: 100dvh;
+    background:
+      radial-gradient(1200px 600px at 50% -200px, rgb(125 249 255 / 0.06), transparent 70%),
+      var(--color-canvas);
+  }
+  [data-theme="light"] body {
+    background: var(--color-canvas);
+  }
+
+  ::selection {
+    background: rgb(125 249 255 / 0.28);
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  label[for] {
+    cursor: pointer;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Thin, quiet scrollbars inside panels. */
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}
+
+@layer components {
+  /* Hairline-framed panel. */
+  .panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+  }
+
+  /* Faint radiograph grid used behind hero art and the X-ray stage. */
+  .lightbox-grid {
+    background-image:
+      linear-gradient(var(--color-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: -1px -1px;
+  }
+
+  /* Hatched fill for gaps in the timeline. */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklab, var(--color-warning) 38%, transparent) 0 2px,
+      transparent 2px 7px
+    );
+  }
+
+  /* The pressable feel shared by every button. */
+  .press {
+    transition:
+      transform 140ms var(--ease-out-strong),
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease,
+      box-shadow 160ms ease;
+  }
+  .press:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* Rendered PDF page: white paper in light mode, a film negative in dark mode. */
+  .page-film {
+    transition: filter 240ms ease;
+  }
+  [data-film="on"] .page-film {
+    filter: invert(0.92) hue-rotate(180deg) saturate(0.6) brightness(0.95);
+  }
+
+  .scan-beam {
+    height: 2px;
+    background: var(--color-accent);
+    box-shadow:
+      0 0 12px 2px rgb(125 249 255 / 0.55),
+      0 0 48px 8px rgb(125 249 255 / 0.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: only the dedicated report is printed, always on light paper. */
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 14mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #0b1622 !important;
+  }
+  .print-report {
+    color: #0b1622;
+    font-size: 10.5pt;
+  }
+  .print-report h2,
+  .print-report h3 {
+    break-after: avoid;
+  }
+  .print-report .avoid-break {
+    break-inside: avoid;
+  }
+}
+
+@keyframes logo-scan {
+  0%, 100% { transform: translateY(-7px); }
+  50% { transform: translateY(7px); }
+}

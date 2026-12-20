@@ -1,0 +1,77 @@
+name: Parsing problem
+description: ATS X-Ray read my CV wrongly (wrong section, missed a job, wrong date, false alarm).
+title: "parsing: "
+labels: [parsing, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Parsing reports are the most useful issues we get: every one becomes a test case.
+
+        **Do not attach your real CV.** Issues are public. Make an anonymised copy instead: replace
+        your name, email, phone, address, links, employers and schools with made-up values, but keep
+        the template, layout and fonts exactly as they are. Open the copy in ATS X-Ray and confirm the
+        problem still happens before you attach it.
+  - type: dropdown
+    id: area
+    attributes:
+      label: What was read wrongly?
+      multiple: true
+      options:
+        - Raw text / reading order
+        - Section headings
+        - Contact details
+        - Job titles, companies or dates
+        - Education
+        - Bullets
+        - Skills / keyword match
+        - Autofill preview
+        - A check fired that should not have (false positive)
+        - A check did not fire that should have (false negative)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and what did you get?
+      description: Quote the relevant lines from the "What the ATS reads" view, with personal details replaced.
+      placeholder: |
+        Expected: "Software Engineering Intern" as the title and "Acme Ltd" as the company.
+        Got: title "Acme Ltd Jun 2024", company missing.
+    validations:
+      required: true
+  - type: dropdown
+    id: file-kind
+    attributes:
+      label: File type
+      options:
+        - PDF
+        - DOCX
+    validations:
+      required: true
+  - type: input
+    id: made-with
+    attributes:
+      label: What made the file?
+      description: Word, Google Docs, Canva, LaTeX template name, Overleaf, Pages, a CV builder site...
+    validations:
+      required: true
+  - type: dropdown
+    id: layout
+    attributes:
+      label: Layout
+      options:
+        - Single column
+        - Two columns or a sidebar
+        - Uses tables
+        - Uses text boxes or shapes
+        - Not sure
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I can attach an anonymised copy of the file that reproduces this.
+        - label: Nothing in this issue contains real personal data.
+          required: true

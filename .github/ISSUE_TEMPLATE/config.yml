@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/abdullahafaq/ats-xray/security/advisories/new
+    about: Please report security issues privately, not in a public issue.
+  - name: How ATS parsing works
+    url: https://github.com/abdullahafaq/ats-xray/blob/main/docs/HOW-ATS-PARSING-WORKS.md
+    about: Background on why columns, tables and headers trip up applicant tracking systems.

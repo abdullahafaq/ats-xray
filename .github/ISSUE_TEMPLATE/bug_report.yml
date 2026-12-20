@@ -1,0 +1,72 @@
+name: Bug report
+description: Something in ATS X-Ray is broken or behaves unexpectedly.
+title: "bug: "
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this.
+
+        **Never upload a real CV or any personal data to a public issue.** Issues are public and
+        indexed by search engines. If a specific file triggers the bug, see the note on anonymised
+        CVs below.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+      placeholder: The keyword match score stays at 0 after I paste a job ad...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the app
+        2. Drop in a DOCX file
+        3. Paste a job ad
+        4. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: file-kind
+    attributes:
+      label: File type
+      options:
+        - PDF
+        - DOCX
+        - Not file related
+    validations:
+      required: true
+  - type: input
+    id: made-with
+    attributes:
+      label: What made the file?
+      description: e.g. Word 365, Google Docs, Canva, LaTeX (pdflatex), Overleaf, Pages, a template site.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: Chrome 143 on Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors
+      description: Open developer tools (F12), check the Console tab and paste any red errors. Remove anything personal first.
+      render: text
+  - type: checkboxes
+    id: anonymised
+    attributes:
+      label: Can you share an anonymised CV that reproduces it?
+      description: |
+        If the bug depends on a particular file, the fastest fix comes from a copy with every personal
+        detail replaced: fake name, fake email and phone, made-up companies and schools. Keep the
+        layout, template and fonts the same, and check the problem still happens before attaching it.
+      options:
+        - label: I can attach an anonymised file that reproduces the problem.
+        - label: I have checked that nothing I am posting contains real personal data.
+          required: true
