@@ -126,7 +126,7 @@ export function contentIssues(input: ContentIssueInput): Issue[] {
       ['passive-voice', 'passive-voice', 'info', 'Passive voice', '"Was awarded" or "were handled by me" hides who did the work.', 'Rewrite with you as the subject: "Won", "Handled".'],
       ['filler', 'filler-words', 'info', 'Filler words', 'Words like "various", "etc." and "successfully" take space without adding information.', 'Cut them or replace them with specifics.'],
       ['too-long', 'long-bullets', 'info', 'Bullets that run too long', 'Bullets over about 30 words get skimmed past.', 'Split into two bullets or cut to the result and how you got it.'],
-      ['repeated-verb', 'repeated-verbs', 'info', 'Same opening verb used again and again', 'Repeating one verb makes different achievements blur together.', 'Vary your verbs. Bullet Doctor suggests alternatives for each one.'],
+      ['repeated-verb', 'repeated-verbs', 'info', 'Same opening verb used again and again', 'Repeating one verb makes different achievements blur together.', 'Vary your verbs. The Bullet points page suggests alternatives for each one.'],
       ['tense-mismatch', 'tense', 'info', 'Mixed tenses', 'Current roles read best in present tense, past roles in past tense.', 'Use present tense for your current role and past tense for everything else.'],
     ]
     for (const [flag, id, severity, title, detail, fix] of bulletRules) {

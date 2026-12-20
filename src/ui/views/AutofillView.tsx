@@ -32,8 +32,8 @@ export function AutofillView({ report, onShowLine }: { report: Report; onShowLin
   return (
     <div>
       <ViewHeader
-        title="Autofill Preview"
-        description="When you click “Apply with CV”, the ATS parses your file and pre-fills a form like this. Anything it gets wrong, you retype. Anything it misses, a recruiter may never see."
+        title="Form autofill"
+        description="When you upload your CV to an application, the ATS fills in a form like this. Anything wrong or missing here is what the employer sees."
       />
 
       <Card className="mb-5 grid grid-cols-3 gap-5 p-5">

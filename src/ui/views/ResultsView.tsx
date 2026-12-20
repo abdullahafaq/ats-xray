@@ -1,15 +1,16 @@
-import { Briefcase, ClipboardList, Download, FileText, Flame, History, Moon, Printer, RotateCcw, ScanLine, Stethoscope, Sun, Target, Timer, X } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
+import { Download, Moon, Plus, Printer, Sun, X } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Report } from '../../engine/types'
 import { Button, IconButton } from '../components/Button'
 import { GithubIcon, Logo } from '../components/Logo'
 import { PdfProvider } from '../components/PdfContext'
-import { ScoreBar, ScoreRing } from '../components/ScoreRing'
+import { ScoreRing } from '../components/ScoreRing'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
-import { useHashRoute, type ViewId } from '../hooks/useHashRoute'
+import { useHashRoute } from '../hooks/useHashRoute'
 import { cn } from '../lib/cn'
 import { downloadText } from '../lib/download'
 import { baseName } from '../lib/format'
+import { NAV_GROUPS, NAV_ITEMS } from '../lib/nav'
 import { scoreVerdict } from '../lib/palette'
 import { reanalyze } from '../state/engine'
 import { entryFromReport, loadHistory, updateHistory, type HistoryEntry } from '../state/history'
@@ -19,21 +20,11 @@ import { BulletsView } from './BulletsView'
 import { FixesView } from './FixesView'
 import { HistoryView } from './HistoryView'
 import { MatchView } from './MatchView'
+import { OverviewView } from './OverviewView'
 import { PrintReport } from './PrintReport'
 import { SkimView } from './SkimView'
 import { TimelineView } from './TimelineView'
 import { XRayView } from './XRayView'
-
-const NAV: { id: ViewId; label: string; icon: ComponentType<{ className?: string }>; count?: (r: Report) => number | undefined }[] = [
-  { id: 'xray', label: 'X-Ray', icon: ScanLine },
-  { id: 'fixes', label: 'Fixes', icon: ClipboardList, count: (r) => r.issues.filter((i) => i.severity === 'critical' || i.severity === 'warning').length },
-  { id: 'match', label: 'Job Match', icon: Target, count: (r) => r.match?.score },
-  { id: 'bullets', label: 'Bullet Doctor', icon: Stethoscope, count: (r) => r.bullets.filter((b) => b.flags.length > 0).length },
-  { id: 'autofill', label: 'Autofill Preview', icon: FileText },
-  { id: 'skim', label: '6-Second Skim', icon: Flame },
-  { id: 'timeline', label: 'Timeline', icon: Timer },
-  { id: 'history', label: 'History', icon: History },
-]
 
 export function ResultsView({
   result,
@@ -76,6 +67,7 @@ export function ResultsView({
 
   const view = (() => {
     switch (route.view) {
+      case 'overview': return <OverviewView report={report} onNavigate={(v) => navigate(v)} onShowLine={showLine} />
       case 'xray': return <XRayView report={report} focusLine={focusLine} />
       case 'fixes': return <FixesView report={report} onShowLine={showLine} />
       case 'match': return <MatchView report={report} draft={draft} onDraftChange={setDraft} pending={draft !== debounced} onShowLine={showLine} />
@@ -91,70 +83,79 @@ export function ResultsView({
   return (
     <PdfProvider data={result.data} isPdf={report.doc.fileKind === 'pdf'}>
       <div className="flex min-h-dvh flex-col print:hidden">
-        <header className="sticky top-0 z-30 border-b border-line bg-canvas/85">
-          <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-3 px-4">
-            <button type="button" onClick={onReset} className="press shrink-0" aria-label="ATS X-Ray home">
+        <header className="chrome sticky top-0 z-30 border-b border-line">
+          <div className="mx-auto flex h-16 max-w-[1320px] items-center gap-3 px-4 sm:px-6">
+            <button type="button" onClick={onReset} className="press shrink-0 rounded-lg" aria-label="ATS X-Ray, start again">
               <Logo />
             </button>
-            <span className="hidden truncate font-mono text-[12.5px] text-ink-3 sm:block">/ {report.doc.fileName}</span>
-            {result.mock && <span className="rounded bg-warning/15 px-2 py-0.5 text-[12px] text-warning">Demo data</span>}
-            <div className="ml-auto flex items-center gap-1.5">
-              <Button variant="ghost" size="sm" icon={<Printer className="size-4" aria-hidden />} onClick={() => window.print()} className="hidden md:inline-flex">
-                Report
-              </Button>
-              <Button variant="ghost" size="sm" icon={<Download className="size-4" aria-hidden />} onClick={() => downloadText(`${baseName(report.doc.fileName)}-ats-text.txt`, report.doc.visualText)} className="hidden md:inline-flex">
-                ATS-safe text
-              </Button>
-              <IconButton label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} onClick={onToggleTheme}>
-                {theme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}
+            <span className="hidden min-w-0 truncate text-[14px] text-ink-3 md:block">{report.doc.fileName}</span>
+            {result.mock && <span className="shrink-0 rounded-full bg-warning/15 px-2.5 py-0.5 text-[12px] text-warning">Demo data</span>}
+            <div className="ml-auto flex items-center gap-1">
+              <IconButton label="Print or save the report as PDF" onClick={() => window.print()} className="max-md:hidden">
+                <Printer className="size-[18px]" />
               </IconButton>
-              <Button variant="secondary" size="sm" icon={<RotateCcw className="size-4" aria-hidden />} onClick={onReset}>
-                Scan another
+              <IconButton
+                label="Download the plain text the ATS reads"
+                onClick={() => downloadText(`${baseName(report.doc.fileName)}-ats-text.txt`, report.doc.visualText)}
+                className="max-md:hidden"
+              >
+                <Download className="size-[18px]" />
+              </IconButton>
+              <IconButton label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} onClick={onToggleTheme}>
+                {theme === 'dark' ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
+              </IconButton>
+              <Button variant="primary" size="sm" icon={<Plus className="size-4" aria-hidden />} onClick={onReset} className="ml-1">
+                New scan
               </Button>
             </div>
           </div>
         </header>
 
-        <div className="mx-auto grid w-full max-w-[1400px] flex-1 gap-6 px-4 py-6 lg:grid-cols-[248px_1fr]">
-          <aside className="lg:sticky lg:top-20 lg:self-start">
-            <div className="panel flex items-center gap-4 p-4 lg:flex-col lg:items-stretch">
-              <ScoreRing score={s.overall} size={112} label="ATS score" sublabel={scoreVerdict(s.overall)} className="shrink-0 lg:mx-auto" />
-              <div className="grid flex-1 grid-cols-2 gap-x-4 gap-y-3 lg:grid-cols-1">
-                <ScoreBar label="Parsing" score={s.parsing} />
-                <ScoreBar label="Formatting" score={s.formatting} />
-                <ScoreBar label="Sections" score={s.sections} />
-                <ScoreBar label="Content" score={s.content} />
-                <ScoreBar label="Job match" score={s.match} muted="Add a job ad" />
-              </div>
-            </div>
-            <nav aria-label="Report views" className="mt-4 flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
-              {NAV.map(({ id, label, icon: Icon, count }) => {
-                const active = route.view === id
-                const n = count?.(report)
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => navigate(id)}
-                    aria-current={active ? 'page' : undefined}
-                    className={cn(
-                      'press flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[14px] transition-colors',
-                      active ? 'bg-raised text-ink' : 'text-ink-2 hover:bg-surface hover:text-ink',
-                    )}
-                  >
-                    <Icon className={cn('size-4', active ? 'text-accent' : 'text-ink-3')} />
-                    <span className="flex-1 whitespace-nowrap">{label}</span>
-                    {n !== undefined && <span className="font-mono text-[12px] text-ink-3 tabular-nums">{n}</span>}
-                  </button>
-                )
-              })}
+        <div className="mx-auto grid w-full max-w-[1320px] flex-1 grid-cols-[minmax(0,1fr)] gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8 lg:py-8">
+          <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+            <button
+              type="button"
+              onClick={() => navigate('overview')}
+              className={cn('panel press mb-5 hidden w-full items-center gap-4 p-4 text-left hover:bg-raised', route.view !== 'overview' && 'lg:flex')}
+            >
+              <ScoreRing score={s.overall} size={64} stroke={7} label="ATS score" />
+              <span className="min-w-0">
+                <span className="block text-[13px] text-ink-3">ATS score</span>
+                <span className="block text-[16px] font-semibold text-ink">{scoreVerdict(s.overall)}</span>
+              </span>
+            </button>
+            <nav aria-label="Report sections" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:block lg:space-y-5 lg:overflow-visible lg:px-0">
+              {NAV_GROUPS.map((g) => (
+                <div key={g.id} className="flex gap-2 lg:block">
+                  {g.label && <p className="hidden px-3 pb-1.5 text-[13px] font-medium text-ink-3 lg:block">{g.label}</p>}
+                  <ul className="flex gap-2 lg:block lg:space-y-0.5">
+                    {NAV_ITEMS.filter((n) => n.group === g.id).map(({ id, label, icon: Icon, count }) => {
+                      const active = route.view === id
+                      const n = count?.(report)
+                      return (
+                        <li key={id}>
+                          <button
+                            type="button"
+                            onClick={() => navigate(id)}
+                            aria-current={active ? 'page' : undefined}
+                            className={cn(
+                              'press flex shrink-0 items-center gap-3 rounded-full px-3.5 py-2 text-left text-[15px] whitespace-nowrap lg:w-full lg:rounded-xl',
+                              active ? 'bg-accent text-accent-ink' : 'bg-surface text-ink hover:bg-sunken/60 lg:bg-transparent',
+                            )}
+                          >
+                            <Icon className={cn('size-[18px] shrink-0', active ? 'text-accent-ink' : 'text-accent')} />
+                            <span className="flex-1">{label}</span>
+                            {n !== undefined && (
+                              <span className={cn('text-[13px] tabular-nums', active ? 'text-accent-ink/80' : 'text-ink-3')}>{n}</span>
+                            )}
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              ))}
             </nav>
-            {!report.match && route.view !== 'match' && (
-              <button type="button" onClick={() => navigate('match')} className="panel press mt-4 hidden w-full items-center gap-3 p-3 text-left text-[13px] text-ink-2 hover:text-ink lg:flex">
-                <Briefcase className="size-4 text-accent" aria-hidden />
-                Paste a job ad to get a match score
-              </button>
-            )}
           </aside>
 
           <main ref={mainRef} className="min-w-0" id="main">
@@ -163,8 +164,8 @@ export function ResultsView({
         </div>
 
         <footer className="border-t border-line">
-          <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-4 py-5 text-[12.5px] text-ink-3">
-            <span>ATS X-Ray is MIT licensed. No tracking, no uploads.</span>
+          <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-3 px-4 py-6 text-[13px] text-ink-3 sm:px-6">
+            <span>Free and open source. Your CV never leaves this browser tab.</span>
             <a href="https://github.com/abdullahafaq/ats-xray" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink">
               <GithubIcon className="size-4" /> Source on GitHub
             </a>

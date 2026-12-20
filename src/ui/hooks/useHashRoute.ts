@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 
-export const VIEWS = ['xray', 'fixes', 'match', 'bullets', 'autofill', 'skim', 'timeline', 'history'] as const
+export const VIEWS = ['overview', 'xray', 'fixes', 'match', 'bullets', 'autofill', 'skim', 'timeline', 'history'] as const
 export type ViewId = (typeof VIEWS)[number]
 
 export interface Route {
@@ -11,7 +11,7 @@ export interface Route {
 function parse(hash: string): Route {
   const raw = hash.replace(/^#\/?/, '')
   const [path = '', query = ''] = raw.split('?')
-  const view = (VIEWS as readonly string[]).includes(path) ? (path as ViewId) : 'xray'
+  const view = (VIEWS as readonly string[]).includes(path) ? (path as ViewId) : 'overview'
   return { view, params: new URLSearchParams(query) }
 }
 

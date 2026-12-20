@@ -288,7 +288,7 @@ function issues(lines: Line[]): Issue[] {
       severity: 'warning',
       title: '5 bullets start weak or say nothing measurable',
       detail: '“Helped the team…”, “Worked on bugs”, “Responsible for…” describe duties, not results. Recruiters skim for verbs and numbers.',
-      fix: 'Open with an action verb and end with a number. See Bullet Doctor for rewrites.',
+      fix: 'Open with an action verb and end with a number. See the Bullet points page for rewrites.',
       evidence: [ev('Helped the team'), ev('Worked on bugs'), ev('Responsible for')],
     },
     {

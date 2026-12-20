@@ -73,8 +73,8 @@ export function SkimView({ report }: { report: Report }) {
   return (
     <div>
       <ViewHeader
-        title="6-Second Skim"
-        description="Recruiters decide whether to keep reading in about six seconds, scanning in an F-shape: top band, then down the left edge. Here’s where their eyes land on your first page."
+        title="6-second skim"
+        description="Recruiters often decide in about six seconds. Brighter areas are where their eyes land first on your first page."
         actions={
           <Button
             variant="primary"

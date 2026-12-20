@@ -29,8 +29,8 @@ export function MatchView({
   return (
     <div>
       <ViewHeader
-        title="Job Match"
-        description="Paste the job ad and see which keywords the ATS will look for, which ones you already have, and what’s missing. Updates as you type."
+        title="Job match"
+        description="Paste the job ad. You will see which skills and words it asks for, which your CV already has, and which are missing."
       />
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
         <Card className="flex flex-col">
@@ -105,7 +105,7 @@ function NoJob() {
           </li>
         ))}
       </ul>
-      <p className="mt-6 text-[12.5px] text-ink-3">Jobscan charges for this. Here it’s free and the ad never leaves your browser.</p>
+      <p className="mt-6 text-[12.5px] text-ink-3">Paid checkers charge for this. Here it’s free and the ad never leaves your browser.</p>
     </Card>
   )
 }

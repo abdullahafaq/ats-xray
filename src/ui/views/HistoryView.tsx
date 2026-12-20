@@ -56,8 +56,8 @@ export function HistoryView({
     <div>
       {!compact && (
         <ViewHeader
-          title="History"
-          description="Scores from your past scans, stored only in this browser. We keep the numbers, never your CV text."
+          title="Past scans"
+          description="Scores from earlier scans, kept only in this browser. Only the numbers are saved, never your CV."
           actions={clear}
         />
       )}

@@ -2,9 +2,9 @@
 
 <a href="https://abdullahafaq.github.io/ats-xray/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/logo.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/brand/logo-light.svg">
-    <img alt="ATS X-Ray" src="docs/brand/logo-light.svg" width="340">
+    <img alt="ATS X-Ray" src="docs/brand/logo-light.svg" width="260">
   </picture>
 </a>
 
@@ -15,9 +15,9 @@ and see exactly what an applicant tracking system reads, what it misses, and wha
 Your CV never leaves your device.
 
 [![CI](https://github.com/abdullahafaq/ats-xray/actions/workflows/ci.yml/badge.svg)](https://github.com/abdullahafaq/ats-xray/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-7df9ff?style=flat-square&labelColor=0b121b)](LICENSE)
-[![100% client-side](https://img.shields.io/badge/100%25-client--side-7df9ff?style=flat-square&labelColor=0b121b)](docs/PRIVACY.md)
-[![No tracking](https://img.shields.io/badge/tracking-none-5be49b?style=flat-square&labelColor=0b121b)](docs/PRIVACY.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0071e3?style=flat-square)](LICENSE)
+[![100% client-side](https://img.shields.io/badge/100%25-client--side-0071e3?style=flat-square)](docs/PRIVACY.md)
+[![No tracking](https://img.shields.io/badge/tracking-none-1f8a3c?style=flat-square)](docs/PRIVACY.md)
 
 **[Open ATS X-Ray](https://abdullahafaq.github.io/ats-xray/)** &nbsp;·&nbsp;
 [How ATS parsing works](docs/HOW-ATS-PARSING-WORKS.md) &nbsp;·&nbsp;
@@ -26,7 +26,7 @@ Your CV never leaves your device.
 
 <br>
 
-<img src="docs/screenshot.png" alt="ATS X-Ray showing the raw text an ATS extracts from a two-column CV, with the scrambled reading order overlaid on the page" width="900">
+<img src="docs/screenshot.png" alt="ATS X-Ray report overview: a score of 74 out of 100, the top problems to fix, and how the score is made" width="900">
 
 </div>
 
@@ -85,17 +85,17 @@ Postgres and PostgreSQL). It flags skills that appear in your skills list but ar
 in your experience or projects, and checks years of experience, degree level and job title against
 what the ad asks for.
 
-### Bullet Doctor
+### Bullet points
 Every bullet point is scored and flagged for weak openers ("Responsible for", "Helped with"),
 missing metrics, first person, passive voice, buzzwords, repeated verbs and tense that does not
 match the role's dates. Each flag comes with a concrete fix tip, not a vague "be more specific".
 
-### Autofill Preview
+### Form autofill
 When you click "Apply with CV" on Workday or Greenhouse-style forms, the system pre-fills fields
 from your file. ATS X-Ray simulates that form so you can see if your name, email, current title,
 school and graduation date land in the right boxes, and how confident the parse was.
 
-### 6-Second Skim
+### 6-second skim
 Recruiters skim. A heatmap shows where the eye lands first on your page (name, current title,
 companies, schools, headings) and whether the things you want seen are in those spots.
 
@@ -103,8 +103,8 @@ companies, schools, headings) and whether the things you want seen are in those 
 Your roles on a timeline with total experience (overlaps merged), gaps called out, and mixed date
 formats flagged.
 
-### Prioritised fix checklist
-Every issue across every check in one list, most damaging first, so you know what to do in the
+### Overview and to-do list
+The report opens on an overview: your score in one plain sentence and the few things to fix first. The to-do list has every issue across every check, most damaging first, so you know what to do in the
 twenty minutes before a deadline.
 
 ### History, report and export

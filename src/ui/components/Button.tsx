@@ -12,10 +12,10 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANT: Record<Variant, string> = {
-  primary: 'bg-ink text-canvas hover:bg-ink-2 disabled:opacity-50',
-  secondary: 'bg-raised text-ink hover:bg-sunken disabled:opacity-50',
-  ghost: 'text-ink-2 hover:text-ink underline-offset-[0.32em] hover:underline disabled:opacity-50',
-  danger: 'bg-critical text-canvas hover:bg-ink disabled:opacity-50',
+  primary: 'bg-accent text-accent-ink hover:bg-accent-hover disabled:opacity-50',
+  secondary: 'bg-sunken/70 text-ink hover:bg-sunken disabled:opacity-50',
+  ghost: 'text-accent hover:bg-accent-soft disabled:opacity-50',
+  danger: 'bg-critical text-white hover:opacity-90 disabled:opacity-50',
 }
 
 const SIZE: Record<Size, string> = {
@@ -33,7 +33,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       ref={ref}
       type={type}
       className={cn(
-        'press inline-flex shrink-0 items-center justify-center whitespace-nowrap font-medium select-none disabled:cursor-not-allowed',
+        'press inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full font-medium select-none disabled:cursor-not-allowed',
         VARIANT[variant],
         SIZE[size],
         className,
@@ -59,7 +59,7 @@ export function IconButton({ label, size = 'md', className, children, type = 'bu
       aria-label={label}
       title={label}
       className={cn(
-        'press inline-flex shrink-0 items-center justify-center rounded-[10px] text-ink-2 hover:bg-raised hover:text-ink',
+        'press inline-flex shrink-0 items-center justify-center rounded-full text-ink-2 hover:bg-sunken/70 hover:text-ink',
         size === 'sm' ? 'size-8' : 'size-10',
         className,
       )}

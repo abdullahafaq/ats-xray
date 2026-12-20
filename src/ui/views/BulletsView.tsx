@@ -38,7 +38,7 @@ export function BulletsView({ report, onShowLine }: { report: Report; onShowLine
   if (bullets.length === 0) {
     return (
       <div>
-        <ViewHeader title="Bullet Doctor" />
+        <ViewHeader title="Bullet points" />
         <EmptyState icon={<Lightbulb className="size-5" />} title="No bullet points found">
           Recruiters skim bullets far faster than paragraphs. Break your experience into 3–5 bullets per role, each starting with an action verb.
         </EmptyState>
@@ -51,8 +51,8 @@ export function BulletsView({ report, onShowLine }: { report: Report; onShowLine
   return (
     <div>
       <ViewHeader
-        title="Bullet Doctor"
-        description="Every bullet, scored the way a recruiter reads it: strong verb first, a concrete result, a number, no filler."
+        title="Bullet points"
+        description="Each bullet point, scored. Strong ones start with an action verb, show a result and include a number."
       />
 
       <div className="mb-5 grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
@@ -196,7 +196,7 @@ function BulletCard({ bullet, onShowLine }: { bullet: BulletAnalysis; onShowLine
             onClick={() => onShowLine(bullet.line)}
             className="ml-auto inline-flex items-center gap-1 text-[12px] text-ink-3 hover:text-accent"
           >
-            <ScanLine className="size-3.5" aria-hidden="true" /> Show in X-Ray
+            <ScanLine className="size-3.5" aria-hidden="true" /> Show on page
           </button>
         </div>
         {bullet.tips.length > 0 && bullet.flags.length > 0 && (

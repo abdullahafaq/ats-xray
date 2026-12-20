@@ -88,11 +88,11 @@ export function XRayView({ report, focusLine }: { report: Report; focusLine: num
   return (
     <div>
       <ViewHeader
-        title="X-Ray"
+        title="What the ATS reads"
         description={
           isDocx
-            ? 'Word files have no fixed page, so here is the structure an ATS pulls out of your document, in the order it reads it.'
-            : 'Left: your real page. Right: the text stream an applicant tracking system extracts. Drag the scan line across the page to see through it.'
+            ? 'This is the text an ATS pulls out of your Word file, in the order it reads it. If it looks jumbled here, it looks jumbled to the employer.'
+            : 'On the left is your CV as people see it. On the right is the text an ATS actually pulls out, in the order it reads it. If the right side looks jumbled, so does your application.'
         }
       />
 
@@ -112,16 +112,16 @@ export function XRayView({ report, focusLine }: { report: Report; focusLine: num
         <InsightTile icon={<FileText className="size-4" />} label="Lines extracted" value={String(doc.lines.length)} tone="neutral" />
       </div>
 
-      <p className={cn('mb-5 border-l-4 px-4 py-3 text-[15px] leading-relaxed', scrambled ? 'border-critical bg-raised text-ink' : doc.layout.columns > 1 ? 'border-warning bg-raised text-ink-2' : 'border-pass bg-raised text-ink-2')}>
+      <p className={cn('mb-5 rounded-2xl px-5 py-4 text-[15px] leading-relaxed', scrambled ? 'bg-critical/10 text-ink' : doc.layout.columns > 1 ? 'bg-warning/10 text-ink-2' : 'bg-pass/10 text-ink-2')}>
         {scrambled ? (
           <>
-            <strong className="font-semibold text-critical">The ATS reads your columns as one jumbled stream.</strong>{' '}
+            <strong className="font-semibold text-ink">An ATS reads your columns as one jumbled stream.</strong>{' '}
             Turn on <em className="not-italic text-ink">Reading order</em> and follow the numbers: every red segment is a jump a parser makes across your layout.
           </>
         ) : doc.layout.columns > 1 ? (
           <>
-            <strong className="font-semibold text-warning">Stored in order, but still risky.</strong> This file keeps its columns in sequence, yet many ATSs read
-            straight across the page line by line, which would splice your sidebar into your main content.
+            <strong className="font-semibold text-ink">Two columns can trip up some ATSs.</strong> This file stores them in the right order, but many ATSs read
+            straight across the page, which mixes your sidebar into your main text. A single column is safer.
           </>
         ) : (
           <>
@@ -621,7 +621,7 @@ function RobotLayer({
           aria-valuenow={Math.round(wipe * 100)}
           aria-valuetext={`${Math.round(wipe * 100)}% of the page shown as extracted text`}
           onKeyDown={onKeyDown}
-          className="absolute top-1/2 left-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#7df9ff]/60 bg-[#05080d] text-[#7df9ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7df9ff]"
+          className="absolute top-1/2 left-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-accent text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <MoveHorizontal className="size-4" aria-hidden="true" />
         </div>

@@ -50,8 +50,8 @@ export function FixesView({ report, onShowLine }: { report: Report; onShowLine: 
   return (
     <div>
       <ViewHeader
-        title="Fixes"
-        description="Every check we ran, worst first. Tick things off as you fix them; your progress is saved on this device for this file."
+        title="To-do list"
+        description="Every problem we found, worst first, with how to fix it. Tick each one off as you go. Your ticks are saved on this device."
       />
 
       <Card className="mb-5 flex flex-col gap-4 p-5 md:flex-row md:items-center md:gap-8">
@@ -171,7 +171,7 @@ function IssueRow({
             onClick={onToggle}
             className={cn(
               'press mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border',
-              fixed ? 'border-transparent bg-pass text-[#03140b]' : 'border-line-strong bg-sunken hover:border-ink-3',
+              fixed ? 'border-transparent bg-pass text-white' : 'border-line-strong bg-sunken hover:border-ink-3',
             )}
           >
             {fixed && <Check className="size-3.5" strokeWidth={3} />}
@@ -226,7 +226,7 @@ function IssueRow({
                           >
                             <span className="truncate font-mono text-[12px] text-ink-2 group-hover:text-ink">{e.text}</span>
                             <span className="inline-flex shrink-0 items-center gap-1 text-[11.5px] text-accent">
-                              <ScanLine className="size-3.5" aria-hidden="true" /> Show in X-Ray
+                              <ScanLine className="size-3.5" aria-hidden="true" /> Show on page
                             </span>
                           </button>
                         ) : (

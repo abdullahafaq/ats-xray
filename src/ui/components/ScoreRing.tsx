@@ -61,17 +61,7 @@ export function ScoreRing({
       aria-label={`${label ?? 'Score'}: ${Math.round(score)} out of 100`}
     >
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--color-line-strong)" strokeWidth={stroke} />
-        {/* tick marks: a quiet radiograph ruler */}
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r - stroke - 3}
-          fill="none"
-          stroke="var(--color-line-strong)"
-          strokeWidth={3}
-          strokeDasharray={`1 ${((2 * Math.PI * (r - stroke - 3)) / 60 - 1).toFixed(3)}`}
-        />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--color-sunken)" strokeWidth={stroke} />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -79,14 +69,14 @@ export function ScoreRing({
           fill="none"
           stroke={color}
           strokeWidth={stroke}
-          strokeLinecap="butt"
+          strokeLinecap="round"
           strokeDasharray={c}
           strokeDashoffset={c * (1 - value / 100)}
         />
       </svg>
       <div className="absolute inset-0 grid place-items-center text-center">
         <div>
-          <div className="font-display font-bold tracking-[-0.04em] text-ink tabular-nums" style={{ fontSize: size * 0.3, lineHeight: 1 }}>
+          <div className="font-display font-semibold tracking-[-0.03em] text-ink tabular-nums" style={{ fontSize: size * 0.3, lineHeight: 1 }}>
             {Math.round(value)}
           </div>
           {sublabel && <div className="mt-1 text-[11px] font-medium text-ink-3">{sublabel}</div>}

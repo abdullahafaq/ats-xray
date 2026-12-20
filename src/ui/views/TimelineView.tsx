@@ -61,7 +61,7 @@ export function TimelineView({ report, onShowLine }: { report: Report; onShowLin
     <div>
       <ViewHeader
         title="Timeline"
-        description="Your experience the way an ATS computes it: every dated role on one axis, overlaps merged, and any gap longer than a couple of months called out."
+        description="Every dated job and course on one line. Gaps of more than a couple of months are marked, because recruiters will ask about them."
       />
 
       <Card className="mb-5 grid grid-cols-2 gap-5 p-5 sm:grid-cols-4">
@@ -85,7 +85,7 @@ export function TimelineView({ report, onShowLine }: { report: Report; onShowLin
                 style={{ left: `${x(g.s)}%`, width: `${Math.max(0.6, x(g.e) - x(g.s))}%` }}
                 title={`${formatMonths(g.months)} gap`}
               >
-                <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 -translate-y-full rounded bg-warning px-1.5 py-0.5 font-mono text-[10.5px] font-semibold whitespace-nowrap text-[#1a1100]">
+                <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 -translate-y-full rounded-full bg-warning px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap text-white">
                   {g.months} mo gap
                 </span>
               </div>
@@ -97,7 +97,7 @@ export function TimelineView({ report, onShowLine }: { report: Report; onShowLin
                 onClick={() => onShowLine(b.pos.line)}
                 className="group press absolute flex h-10 items-center overflow-hidden rounded-lg border bg-[color-mix(in_oklab,var(--color-accent)_14%,var(--color-raised))] px-2.5 text-left hover:bg-[color-mix(in_oklab,var(--color-accent)_22%,var(--color-raised))]"
                 style={{ top: row * 56 + 8, left: `${x(b.start)}%`, width: `${Math.max(2.5, x(b.end) - x(b.start))}%` }}
-                aria-label={`${b.pos.title ?? 'Role'} at ${b.pos.company ?? 'unknown company'}, ${b.pos.dateText}. Show in X-Ray.`}
+                aria-label={`${b.pos.title ?? 'Role'} at ${b.pos.company ?? 'unknown company'}, ${b.pos.dateText}. Show on page.`}
               >
                 {b.pos.current && <span className="absolute inset-y-0 right-0 w-6 bg-gradient-to-r from-transparent to-accent/40" aria-hidden="true" />}
                 <span className="min-w-0 truncate text-[12.5px] font-medium text-ink">{b.pos.title ?? 'Untitled role'}</span>
@@ -127,7 +127,7 @@ export function TimelineView({ report, onShowLine }: { report: Report; onShowLin
             <Badge>{formatMonths(b.pos.months)}</Badge>
             {(b.pos.start && !b.pos.start.monthKnown) || (b.pos.end && !b.pos.end.monthKnown) ? <Badge tone="warning">Year only</Badge> : null}
             <button type="button" onClick={() => onShowLine(b.pos.line)} className="inline-flex items-center gap-1 text-[12px] text-ink-3 hover:text-accent">
-              <ScanLine className="size-3.5" aria-hidden="true" /> X-Ray
+              <ScanLine className="size-3.5" aria-hidden="true" /> Show on page
             </button>
           </div>
         ))}

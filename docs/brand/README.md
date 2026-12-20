@@ -1,64 +1,39 @@
 # ATS X-Ray brand
 
-**Tagline:** See your CV the way the robots do.
+**Tagline:** Check your CV before a robot rejects it.
 
-The visual idea is a lightbox and a radiograph: a dark film, a document outline, and a single cyan
-scan line that reveals what a machine reads. Keep it quiet and technical. One glow per composition,
-not glow on everything.
+The look is a calm, Apple-style utility: system type, a soft grey canvas, white cards and one blue
+for actions. Red, orange and green appear only when they mean something (a problem, a warning,
+a pass). Clarity first: every screen should say what it shows and what to do next.
 
 ## Mark
 
-A document outline with a folded corner, crossed by a horizontal glowing scan line. Text bars above
-the line are "read" (cyan), bars below are not yet scanned (dim).
+A blue rounded tile holding a page with a folded corner, crossed by a white scan line.
 
 | File | Use |
 | --- | --- |
-| `mark.svg` | App icon tile, 64×64, dark background |
-| `favicon.svg` | Simplified mark for 16–32 px (also at `public/favicon.svg`) |
-| `logo.svg` | Mark and wordmark for dark backgrounds (also at `public/logo.svg`) |
-| `logo-light.svg` | Mark and wordmark for light backgrounds |
+| `mark.svg` | The tile on its own |
+| `favicon.svg` | Favicon (also at `public/favicon.svg`) |
+| `logo.svg`, `logo-light.svg` | Tile and wordmark for light backgrounds (also at `public/logo.svg`) |
+| `logo-dark.svg` | Tile and wordmark for dark backgrounds |
 | `apple-touch-icon.svg` | Source for `public/apple-touch-icon.png` (180×180, square; iOS rounds it) |
 | `og-image.svg` | Source for `public/og-image.png` (1200×630 social preview) |
 
-Give the mark clear space of at least a quarter of its width on every side. Do not recolour the scan
-line, add effects, or set the wordmark in another typeface.
-
 ## Colour
 
-| Token | Hex | Use |
-| --- | --- | --- |
-| Background | `#05080d` | Page, the "film" |
-| Surface 1 | `#0b121b` | Cards, the document |
-| Surface 2 | `#101a26` | Raised panels, readouts |
-| Line | `#1d3142` | Hairlines and borders |
-| Ink | `#eaf6f8` | Primary text on dark |
-| Muted | `#8ea4b5` | Secondary text |
-| Phosphor | `#7df9ff` | Accent, scan line, "read" state |
-| Critical | `#ff5d6c` | Critical issues |
-| Warning | `#ffb547` | Warnings, naive reading-order path |
-| Info | `#7aa7ff` | Informational findings |
-| Pass | `#5be49b` | Passed checks, matched keywords |
-
-On light backgrounds the accent darkens to `#0891a6` for text so it keeps contrast.
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| Canvas | `#f5f5f7` | `#000000` | Page background |
+| Surface | `#ffffff` | `#1c1c1e` | Cards |
+| Ink | `#1d1d1f` | `#f5f5f7` | Primary text |
+| Muted | `#6e6e73` | `#98989d` | Secondary text |
+| Accent | `#0071e3` | `#0a84ff` | Buttons, links, the mark |
+| Critical | `#d70015` | `#ff453a` | Must-fix problems |
+| Warning | `#c15c00` | `#ff9f0a` | Should-fix problems |
+| Pass | `#1f8a3c` | `#30d158` | Passed checks, matched keywords |
 
 ## Type
 
-- **Inter** for interface and headings.
-- **JetBrains Mono** for anything the machine "sees": the raw ATS text, readouts, code.
-
-Both are self-hosted in the app. The SVG sources use system font fallbacks
-(`SF Pro`, `Segoe UI`, `Helvetica`, `Menlo`) so they render anywhere without web fonts.
-
-## Regenerating the PNGs
-
-The PNGs are rendered from the SVG sources with headless Chrome:
-
-```bash
-CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"   # or google-chrome / chromium
-"$CHROME" --headless=new --hide-scrollbars --force-device-scale-factor=1 \
-  --window-size=1200,630 --screenshot=public/og-image.png "file://$PWD/docs/brand/og-image.svg"
-"$CHROME" --headless=new --hide-scrollbars --force-device-scale-factor=1 \
-  --window-size=180,180 --screenshot=public/apple-touch-icon.png "file://$PWD/docs/brand/apple-touch-icon.svg"
-```
-
-Then check the size with `sips -g pixelWidth -g pixelHeight <file>` (macOS) or `file <file>`.
+The platform's system font (SF Pro on Apple devices, Segoe UI on Windows, Roboto on Android).
+Headings are semibold with slightly tightened tracking. JetBrains Mono is used only for the raw text
+an ATS extracts, because that text is the thing being shown.

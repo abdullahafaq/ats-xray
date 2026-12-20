@@ -1,80 +1,73 @@
-/* Hallmark v2.0.0 · theme: grid · posture: full-palette · nav: wordmark left, two icon actions right · footer: one line, licence and privacy (dealt 1/3, seed free-private-checker-uni-5798·6a8b2533·2026-12-20·r0) · genre: editorial · scope: app · signature: the ultramarine field that holds the CV drop, and the page set beside what the robot reads */
-/* critique: a checking tool should look like a precise instrument printed on paper, not a sci-fi lightbox; one blue field, one red mark, everything else ink on stock */
-/* waive 64: the raw ATS text panel is set in monospace because extracted parser text is the material being shown */
+/* ATS X-Ray design tokens.
+   Direction: an Apple-style utility. System type, soft grey canvas, white cards,
+   one blue for actions, red/orange/green only for results. Clarity over decoration. */
 @import "tailwindcss";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  --font-sans: "Radio Canada", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Radio Canada Big", "Radio Canada", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Radio Canada Big", "Radio Canada", ui-sans-serif, system-ui, sans-serif;
-  --font-code: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-sans);
+  --font-code: "JetBrains Mono Variable", ui-monospace, "SF Mono", "SFMono-Regular", Menlo, monospace;
 
-  /* Grid: white poster stock, blue-black ink, an ultramarine field and one Swiss red mark. */
-  --color-canvas: oklch(97.5% 0.005 90);
-  --color-surface: oklch(97.5% 0.005 90);
-  --color-raised: oklch(94.2% 0.006 90);
-  --color-sunken: oklch(90.5% 0.008 90);
-  --color-line: oklch(87.5% 0.008 90);
-  --color-line-strong: oklch(80% 0.01 90);
-  --color-ink: oklch(19% 0.022 266);
-  --color-ink-2: oklch(31% 0.02 266);
-  --color-ink-3: oklch(47% 0.016 266);
-  --color-accent: oklch(44% 0.2 266);
-  --color-accent-soft: oklch(44% 0.2 266 / 0.09);
-  --color-accent-ink: oklch(97.5% 0.005 90);
-  --color-mark: oklch(57% 0.215 29);
-  --color-critical: oklch(55% 0.215 29);
-  --color-warning: oklch(58% 0.14 65);
-  --color-info: oklch(44% 0.2 266);
-  --color-pass: oklch(50% 0.13 150);
-  --color-paper: oklch(97.5% 0.005 90);
-  --color-page: oklch(99.5% 0.004 90);
-  --color-page-ink: oklch(19% 0.022 266);
+  --color-canvas: #f5f5f7;
+  --color-surface: #ffffff;
+  --color-raised: #f2f2f4;
+  --color-sunken: #e8e8ed;
+  --color-line: #e5e5ea;
+  --color-line-strong: #d2d2d7;
+  --color-ink: #1d1d1f;
+  --color-ink-2: #424245;
+  --color-ink-3: #6e6e73;
+  --color-accent: #0071e3;
+  --color-accent-hover: #0077ed;
+  --color-accent-soft: rgb(0 113 227 / 0.1);
+  --color-accent-ink: #ffffff;
+  --color-mark: #0071e3;
+  --color-critical: #d70015;
+  --color-warning: #c15c00;
+  --color-info: #0071e3;
+  --color-pass: #1f8a3c;
+  --color-paper: #ffffff;
+  --color-page: #ffffff;
+  --color-page-ink: #1d1d1f;
 
-  /* Categorical set for CV sections: Swiss print colours, distinguishable in both modes. */
-  --color-cat-1: oklch(44% 0.2 266);
-  --color-cat-2: oklch(57% 0.215 29);
-  --color-cat-3: oklch(68% 0.15 75);
-  --color-cat-4: oklch(52% 0.12 155);
-  --color-cat-5: oklch(55% 0.17 330);
-  --color-cat-6: oklch(58% 0.12 210);
-  --color-cat-7: oklch(55% 0.01 266);
+  /* Section colours: Apple's system hues, tuned to read on white paper and on dark film. */
+  --color-cat-1: #0a84ff;
+  --color-cat-2: #ff9f0a;
+  --color-cat-3: #bf5af2;
+  --color-cat-4: #30b158;
+  --color-cat-5: #ff375f;
+  --color-cat-6: #40c8e0;
+  --color-cat-7: #8e8e93;
 
-  /* Square everything: depth is scale and colour, never a radius or a shadow. */
-  --radius-xs: 0; --radius-sm: 0; --radius-md: 0; --radius-lg: 0; --radius-xl: 0; --radius-2xl: 0; --radius-3xl: 0;
+  --radius-card: 22px;
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @layer base {
-  /* Dark: the same sheet printed in reverse, ink-blue stock with paper type. */
   [data-theme="dark"] {
-    --color-canvas: oklch(17% 0.025 266);
-    --color-surface: oklch(17% 0.025 266);
-    --color-raised: oklch(21.5% 0.028 266);
-    --color-sunken: oklch(25% 0.03 266);
-    --color-line: oklch(30% 0.03 266);
-    --color-line-strong: oklch(38% 0.03 266);
-    --color-ink: oklch(96% 0.006 90);
-    --color-ink-2: oklch(82% 0.01 266);
-    --color-ink-3: oklch(66% 0.015 266);
-    --color-accent: oklch(58% 0.19 266);
-    --color-accent-soft: oklch(58% 0.19 266 / 0.16);
-    --color-accent-ink: oklch(98% 0.005 90);
-    --color-critical: oklch(66% 0.19 29);
-    --color-warning: oklch(76% 0.14 75);
-    --color-info: oklch(70% 0.13 266);
-    --color-pass: oklch(72% 0.14 150);
-    --color-cat-1: oklch(68% 0.15 266);
-    --color-cat-2: oklch(68% 0.18 29);
-    --color-cat-3: oklch(78% 0.14 80);
-    --color-cat-4: oklch(72% 0.13 155);
-    --color-cat-5: oklch(70% 0.15 330);
-    --color-cat-6: oklch(74% 0.11 210);
-    --color-cat-7: oklch(68% 0.01 266);
+    --color-canvas: #000000;
+    --color-surface: #1c1c1e;
+    --color-raised: #2c2c2e;
+    --color-sunken: #3a3a3c;
+    --color-line: #2c2c2e;
+    --color-line-strong: #48484a;
+    --color-ink: #f5f5f7;
+    --color-ink-2: #d1d1d6;
+    --color-ink-3: #98989d;
+    --color-accent: #0a84ff;
+    --color-accent-hover: #409cff;
+    --color-accent-soft: rgb(10 132 255 / 0.18);
+    --color-accent-ink: #ffffff;
+    --color-mark: #0a84ff;
+    --color-critical: #ff453a;
+    --color-warning: #ff9f0a;
+    --color-info: #0a84ff;
+    --color-pass: #30d158;
     color-scheme: dark;
   }
 
@@ -92,6 +85,7 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 16px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -107,20 +101,19 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.02;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
     overflow-wrap: break-word;
     min-width: 0;
   }
 
   ::selection {
-    background: var(--color-mark);
-    color: var(--color-paper);
+    background: var(--color-accent-soft);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 3px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
     outline-offset: 2px;
     transition: none;
   }
@@ -146,22 +139,27 @@
 }
 
 @layer components {
-  /* A well: a step of paper tone, no border, no radius, no shadow. */
+  /* A card: white on the grey canvas, generous radius, no heavy shadow. */
   .panel {
-    background: var(--color-raised);
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  }
+  [data-theme="dark"] .panel {
+    box-shadow: none;
   }
 
-  /* The ultramarine field: a flat flood that holds type or a control. */
-  .field {
-    background: var(--color-accent);
-    color: var(--color-accent-ink);
-    --color-focus: var(--color-accent-ink);
+  /* Translucent chrome that content scrolls under. */
+  .chrome {
+    background: color-mix(in srgb, var(--color-canvas) 78%, transparent);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
   }
-
-  /* The hero field continues past the capped container to the screen edge, starting on column line 8 of 12. */
-  @media (min-width: 64rem) {
-    .hero-sheet {
-      background: linear-gradient(90deg, transparent min(58.333%, calc(50% + 106.667px)), var(--color-accent) 0);
+  @media (prefers-reduced-transparency: reduce) {
+    .chrome {
+      background: var(--color-canvas);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
     }
   }
 
@@ -172,19 +170,20 @@
   .hatch {
     background-image: repeating-linear-gradient(
       -45deg,
-      color-mix(in oklab, var(--color-warning) 45%, transparent) 0 2px,
+      color-mix(in srgb, var(--color-warning) 45%, transparent) 0 2px,
       transparent 2px 7px
     );
   }
 
   .press {
     transition:
-      transform 140ms var(--ease-out-strong),
+      transform 120ms var(--ease-out-strong),
       background-color 160ms ease,
-      color 160ms ease;
+      color 160ms ease,
+      opacity 160ms ease;
   }
   .press:active:not(:disabled) {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
 
   .page-film {
@@ -195,27 +194,8 @@
   }
 
   .scan-beam {
-    height: 3px;
-    background: var(--color-mark);
-  }
-
-  /* Wordmark: a red square two lines tall beside the name set in two lines. */
-  .wordmark {
-    display: inline-grid;
-    grid-template-columns: auto auto;
-    column-gap: 0.5rem;
-    align-items: stretch;
-    font: 700 15px/0.95 var(--font-display);
-    color: var(--color-ink);
-  }
-  .wordmark::before {
-    content: "";
-    grid-row: span 2;
-    aspect-ratio: 1;
-    background: var(--color-mark);
-  }
-  .wordmark span + span {
-    font-weight: 400;
+    height: 2px;
+    background: var(--color-accent);
   }
 }
 
@@ -253,4 +233,3 @@
     break-inside: avoid;
   }
 }
-

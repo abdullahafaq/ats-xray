@@ -1,17 +1,25 @@
 import { cn } from '../lib/cn'
 
-/** The mark: a document outline crossed by a glowing horizontal scan line. */
-/** The mark alone: the Swiss red square. */
+/** The mark: a blue app tile holding a page, crossed by a scan line. */
 export function LogoMark({ className }: { className?: string; animated?: boolean }) {
-  return <span aria-hidden="true" className={cn('inline-block aspect-square bg-[var(--color-mark)]', className)} />
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true" className={cn('size-7 shrink-0', className)}>
+      <rect width="32" height="32" rx="8" fill="var(--color-accent)" />
+      <path d="M10.5 7.5h8l4 4v13a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M12.5 13.5h5M12.5 20.5h7" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" opacity="0.75" />
+      <path d="M6 17h20" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
+  )
 }
 
-/** Wordmark: "ATS" over "X-Ray", hung beside a red square two lines tall. */
+/** Wordmark: the tile beside the name. */
 export function Logo({ className }: { className?: string }) {
   return (
-    <span className={cn('wordmark', className)} aria-label="ATS X-Ray">
-      <span aria-hidden="true">ATS</span>
-      <span aria-hidden="true">X-Ray</span>
+    <span className={cn('inline-flex items-center gap-2.5', className)} aria-label="ATS X-Ray">
+      <LogoMark />
+      <span aria-hidden="true" className="text-[17px] font-semibold tracking-[-0.02em] text-ink">
+        ATS X-Ray
+      </span>
     </span>
   )
 }

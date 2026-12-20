@@ -33,15 +33,17 @@ export default function App() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="mx-auto flex h-20 w-full max-w-[1280px] items-center justify-between px-6">
+      <header className="chrome sticky top-0 z-30">
+        <div className="mx-auto flex h-16 w-full max-w-[1120px] items-center justify-between px-4 sm:px-6">
         <Logo />
         <div className="flex items-center gap-1">
-          <a href="https://github.com/abdullahafaq/ats-xray" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub" className="press rounded-lg p-2 text-ink-2 hover:text-ink">
+          <a href="https://github.com/abdullahafaq/ats-xray" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub" className="press grid size-10 place-items-center rounded-full text-ink-2 hover:bg-sunken/70 hover:text-ink">
             <GithubIcon className="size-5" />
           </a>
           <IconButton label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} onClick={toggle}>
             {theme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </IconButton>
+        </div>
         </div>
       </header>
       <main className="flex-1">
@@ -57,8 +59,8 @@ export default function App() {
           />
         )}
       </main>
-      <footer className="mx-auto w-full max-w-[1280px] px-6 py-8 text-[14px] text-ink-3">
-        ATS X-Ray is free and open source (MIT). No tracking. Your CV is processed only in this browser tab.
+      <footer className="mt-16 border-t border-line">
+        <div className="mx-auto max-w-[1120px] px-4 py-8 text-[13px] text-ink-3 sm:px-6">ATS X-Ray is free and open source under the MIT licence. Your CV is processed only in this browser tab.</div>
       </footer>
     </div>
   )
