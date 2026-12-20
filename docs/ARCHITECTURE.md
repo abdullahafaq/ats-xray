@@ -157,5 +157,9 @@ score with one also reflects fit.
 ## Build and deploy
 
 `npm run build` type-checks and produces a static `dist/` with relative asset paths (`base: './'`),
-so it works under `/ats-xray/` on GitHub Pages or any sub-path. The `deploy.yml` workflow builds on
-every push to `main` and publishes `dist/` with GitHub Pages' official actions.
+so it works under `/ats-xray/` on any sub-path. The main copy is https://tools.iabd.dev/ats-xray/
+(the canonical URL in `index.html`): the tools.iabd.dev site fetches this repository's `main`,
+runs `npm ci && npm run build` and serves `dist/`, each time that site deploys. Two rules keep that
+working: the build must stay `npm ci && npm run build` → `dist/`, and it must load nothing from
+other domains. The `deploy.yml` workflow also publishes every push to `main` to GitHub Pages, as a
+mirror.

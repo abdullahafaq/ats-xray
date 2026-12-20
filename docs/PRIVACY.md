@@ -46,12 +46,14 @@ If you use a shared or public computer, clear your history before you leave.
 
 ## Hosting
 
-The public site is hosted on GitHub Pages. Like any web host, GitHub receives standard technical
-information when your browser downloads the app's files (for example your IP address and browser
-user agent) and may log it for security and operations. That happens before your CV is ever
-involved, and GitHub never sees your CV or job ad. See the
-[GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
-for how GitHub handles that data.
+The main copy is at [tools.iabd.dev/ats-xray](https://tools.iabd.dev/ats-xray/), served by
+Cloudflare Pages; a mirror stays on GitHub Pages at `abdullahafaq.github.io/ats-xray`. Like any
+web host, each receives standard technical information when your browser downloads the app's
+files (for example your IP address and browser user agent) and may log it for security and
+operations. That happens before your CV is ever involved, and neither host ever sees your CV or
+job ad. The app itself loads nothing from any other domain. See the
+[tools.iabd.dev privacy page](https://tools.iabd.dev/privacy/) and the
+[GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 If you would rather not use a hosted copy at all, you can run ATS X-Ray yourself; see the
 [README](../README.md#getting-started).

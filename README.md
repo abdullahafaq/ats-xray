@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://abdullahafaq.github.io/ats-xray/">
+<a href="https://tools.iabd.dev/ats-xray/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/brand/logo-light.svg">
@@ -19,7 +19,7 @@ Your CV never leaves your device.
 [![100% client-side](https://img.shields.io/badge/100%25-client--side-0071e3?style=flat-square)](docs/PRIVACY.md)
 [![No tracking](https://img.shields.io/badge/tracking-none-1f8a3c?style=flat-square)](docs/PRIVACY.md)
 
-**[Open ATS X-Ray](https://abdullahafaq.github.io/ats-xray/)** &nbsp;·&nbsp;
+**[Open ATS X-Ray](https://tools.iabd.dev/ats-xray/)** &nbsp;·&nbsp;
 [How ATS parsing works](docs/HOW-ATS-PARSING-WORKS.md) &nbsp;·&nbsp;
 [Architecture](docs/ARCHITECTURE.md) &nbsp;·&nbsp;
 [Privacy](docs/PRIVACY.md)
@@ -169,7 +169,7 @@ tables and headers cause trouble.
 | DOCX | JSZip with a zip-bomb guard, plus a small hardened XML reader |
 | Type | Inter and JetBrains Mono, self-hosted |
 | Quality | Vitest, oxlint, GitHub Actions CI |
-| Hosting | GitHub Pages, static files only |
+| Hosting | tools.iabd.dev (Cloudflare Pages), mirrored on GitHub Pages; static files only |
 
 ## Getting started
 

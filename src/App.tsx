@@ -60,7 +60,12 @@ export default function App() {
         )}
       </main>
       <footer className="mt-16 border-t border-line">
-        <div className="mx-auto max-w-[1120px] px-4 py-8 text-[13px] text-ink-3 sm:px-6">ATS X-Ray is free and open source under the MIT licence. Your CV is processed only in this browser tab.</div>
+        <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-3 px-4 py-8 text-[13px] text-ink-3 sm:px-6">
+          <span>ATS X-Ray is free and open source under the MIT licence. Your CV is processed only in this browser tab.</span>
+          <a href="https://github.com/abdullahafaq/ats-xray" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink">
+            <GithubIcon className="size-4" /> View source on GitHub
+          </a>
+        </div>
       </footer>
     </div>
   )

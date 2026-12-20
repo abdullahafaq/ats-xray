@@ -167,7 +167,7 @@ export function ResultsView({
           <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-3 px-4 py-6 text-[13px] text-ink-3 sm:px-6">
             <span>Free and open source. Your CV never leaves this browser tab.</span>
             <a href="https://github.com/abdullahafaq/ats-xray" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink">
-              <GithubIcon className="size-4" /> Source on GitHub
+              <GithubIcon className="size-4" /> View source on GitHub
             </a>
           </div>
         </footer>
