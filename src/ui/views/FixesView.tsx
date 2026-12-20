@@ -63,7 +63,7 @@ export function FixesView({ report, onShowLine }: { report: Report; onShowLine: 
             </span>
           </div>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-sunken" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} aria-label="Fix progress">
-            <div className="h-full rounded-full bg-accent shadow-[var(--glow)] transition-[width] duration-500 ease-[var(--ease-out-strong)]" style={{ width: `${progress * 100}%` }} />
+            <div className="h-full rounded-full bg-accent transition-[width] duration-500 ease-[var(--ease-out-strong)]" style={{ width: `${progress * 100}%` }} />
           </div>
         </div>
         <dl className="grid grid-cols-4 gap-4 md:gap-6">
@@ -125,7 +125,7 @@ function CategoryGroup({
   return (
     <section aria-labelledby={`cat-${cat}`}>
       <div className="mb-2 flex items-baseline justify-between gap-3 px-1">
-        <h3 id={`cat-${cat}`} className="text-[13px] font-semibold tracking-wide text-ink uppercase">
+        <h3 id={`cat-${cat}`} className="text-[13px] font-semibold text-ink">
           {CATEGORY_LABEL[cat]}
         </h3>
         <span className="hidden text-[12.5px] text-ink-3 sm:block">{CATEGORY_BLURB[cat]}</span>
@@ -204,7 +204,7 @@ function IssueRow({
             <div className="space-y-3 pr-4 pb-4 pl-12 text-[13.5px] leading-relaxed">
               <p className="text-ink-2">{issue.detail}</p>
               {issue.fix && (
-                <div className="flex gap-2.5 rounded-lg border border-line bg-raised px-3 py-2.5">
+                <div className="flex gap-2.5 rounded-lg bg-raised px-3 py-2.5">
                   <Wrench className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
                   <p className="text-ink">
                     <span className="sr-only">How to fix: </span>
@@ -214,7 +214,7 @@ function IssueRow({
               )}
               {issue.evidence && issue.evidence.length > 0 && (
                 <div>
-                  <div className="mb-1.5 text-[11.5px] font-medium tracking-wide text-ink-3 uppercase">Found in your CV</div>
+                  <div className="mb-1.5 text-[11.5px] font-medium text-ink-3">Found in your CV</div>
                   <ul className="space-y-1">
                     {issue.evidence.map((e, idx) => (
                       <li key={idx}>
@@ -222,7 +222,7 @@ function IssueRow({
                           <button
                             type="button"
                             onClick={() => onShowLine(e.line ?? 0)}
-                            className="group inline-flex max-w-full items-center gap-2 rounded-md border border-line bg-sunken px-2 py-1 text-left hover:border-[color-mix(in_oklab,var(--color-accent)_45%,transparent)]"
+                            className="group inline-flex max-w-full items-center gap-2 rounded-md bg-sunken px-2 py-1 text-left hover:border-[color-mix(in_oklab,var(--color-accent)_45%,transparent)]"
                           >
                             <span className="truncate font-mono text-[12px] text-ink-2 group-hover:text-ink">{e.text}</span>
                             <span className="inline-flex shrink-0 items-center gap-1 text-[11.5px] text-accent">
@@ -230,7 +230,7 @@ function IssueRow({
                             </span>
                           </button>
                         ) : (
-                          <span className="inline-block rounded-md border border-line bg-sunken px-2 py-1 font-mono text-[12px] text-ink-2">{e.text}</span>
+                          <span className="inline-block rounded-md bg-sunken px-2 py-1 font-mono text-[12px] text-ink-2">{e.text}</span>
                         )}
                       </li>
                     ))}

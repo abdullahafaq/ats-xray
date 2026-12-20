@@ -1,15 +1,13 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { ChevronDown, FileUp, Lock, ShieldCheck, Sparkles, TriangleAlert, WifiOff } from 'lucide-react'
 import { useId, useRef, useState, type DragEvent } from 'react'
-import { Button } from '../components/Button'
 import { SAMPLE_JOB_AD } from '../lib/samples'
 import { cn } from '../lib/cn'
 
 const PAID = [
-  ['See the raw text an ATS extracts', 'Paid plans'],
-  ['Job-ad keyword match report', 'Capped on free tiers'],
-  ['Bullet-by-bullet feedback', 'Paid plans'],
-  ['Unlimited re-scans and history', 'Paid plans'],
+  ['The raw text an ATS pulls from your file', 'Paid plans'],
+  ['A match score against a real job ad', 'Capped on free tiers'],
+  ['Feedback on every bullet point', 'Paid plans'],
+  ['Unlimited rescans, kept in history', 'Paid plans'],
 ] as const
 
 export function LandingView({
@@ -36,150 +34,165 @@ export function LandingView({
     const file = e.dataTransfer.files[0]
     if (file) onFile(file)
   }
+  const browse = () => inputRef.current?.click()
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-5 pt-14 pb-20 sm:pt-20">
-      <div className="mx-auto max-w-3xl text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-3 py-1 text-[12.5px] text-ink-2">
-          <Lock className="size-3.5 text-accent" aria-hidden />
-          Free and open source. Your CV never leaves this device.
-        </div>
-        <h1 className="mt-6 text-[40px] leading-[1.05] font-semibold tracking-[-0.03em] text-balance text-ink sm:text-[58px]">
-          See your CV the way <span className="text-accent">the robots</span> do.
-        </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-pretty text-ink-2">
-          Most applications are read by an applicant tracking system before a person ever sees them. ATS X-Ray shows you
-          exactly what it reads, what it gets wrong, and how to fix it.
-        </p>
-      </div>
-
-      {error && (
-        <div role="alert" className="panel mx-auto mt-10 flex max-w-3xl gap-3 border-critical/40 p-4">
-          <TriangleAlert className="mt-0.5 size-5 shrink-0 text-critical" aria-hidden />
-          <div>
-            <p className="font-medium text-ink">{error.title}</p>
-            <p className="mt-1 text-[14px] text-ink-2">{error.message}</p>
-            <p className="mt-1 text-[13px] text-ink-3">{error.hint}</p>
+    <div>
+      {/* The sheet: head on paper at left, the ultramarine field holding the drop at right, bleeding off the page. */}
+      <section className="hero-sheet relative">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 lg:grid-cols-12">
+          <div className="px-6 pt-12 pb-14 lg:col-span-7 lg:pt-20 lg:pr-12 lg:pb-24">
+            <h1 className="max-w-[11ch] text-[clamp(3.25rem,7.4vw,6.5rem)] leading-[0.92] tracking-[-0.045em] text-ink">
+              See your CV like the robots do
+            </h1>
+            <p className="mt-8 max-w-[34ch] text-[19px] leading-[1.5] text-ink-2">
+              Free and private. Your file never leaves this browser tab.
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <button
+                type="button"
+                onClick={onSample}
+                className="press h-[52px] bg-ink px-6 text-[16px] font-medium text-canvas hover:bg-ink-2"
+              >
+                Try a sample CV
+              </button>
+              <button
+                type="button"
+                onClick={() => setJdOpen((o) => !o)}
+                aria-expanded={jdOpen}
+                aria-controls={jdId}
+                className="press text-[16px] font-medium text-ink underline decoration-1 underline-offset-[0.32em] hover:text-[var(--color-mark)]"
+              >
+                {jobDescription ? 'Job ad added' : 'Add a job ad'}
+              </button>
+            </div>
           </div>
-        </div>
-      )}
 
-      <div className="mx-auto mt-10 max-w-3xl">
-        <div
-          role="button"
-          tabIndex={0}
-          aria-label="Upload your CV: drop a PDF or Word file here, or press Enter to browse"
-          onClick={() => inputRef.current?.click()}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault()
-              inputRef.current?.click()
-            }
-          }}
-          onDragOver={(e) => {
-            e.preventDefault()
-            setDragging(true)
-          }}
-          onDragLeave={() => setDragging(false)}
-          onDrop={onDrop}
-          className={cn(
-            'lightbox-grid group relative cursor-pointer overflow-hidden rounded-2xl border border-dashed px-6 py-14 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent',
-            dragging ? 'border-accent bg-accent-soft' : 'border-line-strong bg-surface hover:border-accent/60',
-          )}
-        >
-          <div className="scan-beam pointer-events-none" aria-hidden />
-          <div className="mx-auto flex size-14 items-center justify-center rounded-xl border border-line-strong bg-raised text-accent shadow-[0_0_30px_-6px_var(--color-accent)]">
-            <FileUp className="size-6" aria-hidden />
-          </div>
-          <p className="mt-5 text-[18px] font-medium text-ink">{dragging ? 'Drop it to scan' : 'Drop your CV here'}</p>
-          <p className="mt-1 text-[14px] text-ink-3">PDF or Word (.docx), up to 15 MB · or click to browse</p>
-          <input
-            ref={inputRef}
-            type="file"
-            accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-            className="sr-only"
-            tabIndex={-1}
-            onChange={(e) => {
-              const file = e.target.files?.[0]
-              if (file) onFile(file)
-              e.target.value = ''
+          <div
+            role="button"
+            tabIndex={0}
+            aria-label="Upload your CV: drop a PDF or Word file here, or press Enter to browse"
+            onClick={browse}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                browse()
+              }
             }}
-          />
-        </div>
-
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => setJdOpen((o) => !o)}
-            aria-expanded={jdOpen}
-            aria-controls={jdId}
-            className="press inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[14px] text-ink-2 hover:text-ink"
+            onDragOver={(e) => {
+              e.preventDefault()
+              setDragging(true)
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={onDrop}
+            className={cn(
+              'field group relative flex min-h-[360px] flex-col justify-between px-6 py-10 outline-offset-[-6px] lg:col-span-5 lg:min-h-0 lg:px-10 lg:py-20',
+              'focus-visible:outline-2 focus-visible:outline-[var(--color-accent-ink)]',
+              dragging && 'bg-[var(--color-mark)]',
+            )}
           >
-            <ChevronDown className={cn('size-4 transition-transform', jdOpen && 'rotate-180')} aria-hidden />
-            {jobDescription ? 'Job ad added' : 'Add a job ad'} <span className="text-ink-3">(optional, for a match score)</span>
-          </button>
-          <Button variant="secondary" icon={<Sparkles className="size-4" aria-hidden />} onClick={onSample}>
-            Try a sample CV
-          </Button>
+            <span className="text-[15px] font-medium opacity-80">{dragging ? 'Let go to scan' : 'Nothing is uploaded'}</span>
+            <div>
+              <p className="font-display text-[clamp(2.5rem,4.4vw,4rem)] leading-[0.95] font-bold tracking-[-0.04em]">
+                Drop your CV here
+              </p>
+              <div className="mt-6 border-b border-[color-mix(in_oklab,var(--color-accent-ink)_55%,transparent)] pb-3 text-[16px]">
+                PDF or Word, up to 15 MB
+              </div>
+              <span className="mt-6 inline-flex h-[52px] items-center bg-[var(--color-accent-ink)] px-6 text-[16px] font-medium text-[var(--color-accent)] transition-colors group-hover:bg-ink group-hover:text-canvas">
+                Choose a file
+              </span>
+            </div>
+            <input
+              ref={inputRef}
+              type="file"
+              accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              className="sr-only"
+              tabIndex={-1}
+              onChange={(e) => {
+                const file = e.target.files?.[0]
+                if (file) onFile(file)
+                e.target.value = ''
+              }}
+            />
+          </div>
         </div>
+      </section>
+
+      <div className="mx-auto max-w-[1280px] px-6">
+        {error && (
+          <div role="alert" className="mt-10 max-w-3xl border-l-4 border-[var(--color-mark)] bg-raised px-5 py-4">
+            <p className="font-medium text-ink">{error.title}</p>
+            <p className="mt-1 text-[15px] text-ink-2">{error.message}</p>
+            <p className="mt-1 text-[14px] text-ink-3">{error.hint}</p>
+          </div>
+        )}
 
         <AnimatePresence initial={false}>
           {jdOpen && (
             <motion.div
               id={jdId}
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
-              className="overflow-hidden"
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+              className="mt-10 grid gap-6 lg:grid-cols-12"
             >
-              <label className="mt-3 block">
+              <div className="lg:col-span-4">
+                <h2 className="text-[28px]">The job ad</h2>
+                <p className="mt-3 text-[16px] leading-relaxed text-ink-2">Paste it before you scan to get a match score. You can also add it later.</p>
+                {!jobDescription && (
+                  <button type="button" onClick={() => onJobDescription(SAMPLE_JOB_AD)} className="mt-4 text-[15px] font-medium text-ink underline decoration-1 underline-offset-[0.32em] hover:text-[var(--color-mark)]">
+                    Use an example ad
+                  </button>
+                )}
+              </div>
+              <label className="block lg:col-span-8">
                 <span className="sr-only">Job description</span>
                 <textarea
                   value={jobDescription}
                   onChange={(e) => onJobDescription(e.target.value)}
-                  rows={7}
-                  placeholder="Paste the full job ad here: title, responsibilities and requirements."
-                  className="w-full resize-y rounded-xl border border-line-strong bg-sunken p-4 text-[14px] leading-relaxed text-ink placeholder:text-ink-3 focus:border-accent focus:outline-none"
+                  rows={8}
+                  placeholder="Title, responsibilities and requirements"
+                  className="w-full resize-y border-0 border-b border-ink-3 bg-raised p-4 text-[16px] leading-relaxed text-ink placeholder:text-ink-3 focus:border-accent focus:outline-none"
                 />
               </label>
-              {!jobDescription && (
-                <button type="button" onClick={() => onJobDescription(SAMPLE_JOB_AD)} className="mt-1 text-[13px] text-accent hover:underline">
-                  Use an example job ad
-                </button>
-              )}
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
 
-      <div className="mx-auto mt-16 grid max-w-4xl gap-4 sm:grid-cols-3">
-        {[
-          { icon: ShieldCheck, title: '0 bytes uploaded', body: 'Your CV is read by code running in this tab. There’s no server to send it to.' },
-          { icon: WifiOff, title: 'No account, no limits', body: 'Scan as many versions as you like. Nothing to sign up for, nothing to cancel.' },
-          { icon: Lock, title: 'Open source', body: 'Every check is in public code you can read, run yourself, or improve.' },
-        ].map(({ icon: Icon, title, body }) => (
-          <div key={title} className="panel p-5">
-            <Icon className="size-5 text-accent" aria-hidden />
-            <p className="mt-3 font-medium text-ink">{title}</p>
-            <p className="mt-1 text-[14px] leading-relaxed text-ink-2">{body}</p>
-          </div>
-        ))}
-      </div>
+        <section className="grid gap-10 py-24 lg:grid-cols-12">
+          <h2 className="max-w-[14ch] text-[clamp(2rem,3.2vw,2.75rem)] tracking-[-0.035em] lg:col-span-4">What other checkers charge for</h2>
+          <table className="w-full border-collapse text-[17px] lg:col-span-8">
+            <caption className="sr-only">Features that paid CV checkers charge for, all free here</caption>
+            <thead>
+              <tr className="text-left text-[14px] text-ink-3">
+                <th scope="col" className="pb-3 font-medium">Feature</th>
+                <th scope="col" className="pb-3 font-medium">Elsewhere</th>
+                <th scope="col" className="pb-3 text-right font-medium">Here</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PAID.map(([feature, paid]) => (
+                <tr key={feature} className="border-t border-line">
+                  <td className="py-4 pr-4 text-ink">{feature}</td>
+                  <td className="py-4 pr-4 text-ink-3">{paid}</td>
+                  <td className="py-4 text-right font-medium text-ink">Free</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
 
-      <div className="panel mx-auto mt-4 max-w-4xl overflow-hidden">
-        <div className="border-b border-line px-5 py-3 text-[13px] font-medium tracking-wide text-ink-3 uppercase">What CV checkers usually charge for</div>
-        <ul>
-          {PAID.map(([feature, paid]) => (
-            <li key={feature} className="flex items-center justify-between gap-4 border-b border-line px-5 py-3 text-[14px] last:border-b-0">
-              <span className="text-ink">{feature}</span>
-              <span className="flex shrink-0 items-center gap-4">
-                <span className="text-ink-3 line-through decoration-ink-3/50">{paid}</span>
-                <span className="font-mono text-[13px] font-semibold text-pass">Free</span>
-              </span>
-            </li>
-          ))}
-        </ul>
+        <section className="grid pb-24 lg:grid-cols-12">
+          <p className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.15] font-normal tracking-[-0.02em] text-ink lg:col-span-8 lg:col-start-4">
+            Every check is{' '}
+            <a href="https://github.com/abdullahafaq/ats-xray" target="_blank" rel="noopener noreferrer" className="underline decoration-1 underline-offset-[0.2em] hover:text-[var(--color-mark)]">
+              open source
+            </a>
+            . There is no server, no account and nothing to cancel.
+          </p>
+        </section>
       </div>
     </div>
   )

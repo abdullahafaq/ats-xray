@@ -85,7 +85,7 @@ export function MatchView({
 function NoJob() {
   return (
     <Card className="flex flex-col justify-center p-8">
-      <div className="mb-4 grid size-11 place-items-center rounded-xl border border-line bg-raised text-accent">
+      <div className="mb-4 grid size-11 place-items-center rounded-xl bg-raised text-accent">
         <Target className="size-5" />
       </div>
       <h3 className="text-[18px] font-semibold tracking-tight text-ink">Most CVs are filtered on keywords</h3>
@@ -153,7 +153,7 @@ function Requirements({ items }: { items: RequirementCheck[] }) {
   if (items.length === 0) return null
   return (
     <section className="mt-8" aria-labelledby="req-h">
-      <h3 id="req-h" className="mb-3 text-[13px] font-semibold tracking-wide text-ink uppercase">
+      <h3 id="req-h" className="mb-3 text-[13px] font-semibold text-ink">
         Requirements check
       </h3>
       <Card className="overflow-x-auto">
@@ -199,7 +199,7 @@ function Keywords({ match, onShowLine }: { match: MatchResult; onShowLine: (line
     <section className="mt-8" aria-labelledby="kw-h">
       <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h3 id="kw-h" className="text-[13px] font-semibold tracking-wide text-ink uppercase">Keywords</h3>
+          <h3 id="kw-h" className="text-[13px] font-semibold text-ink">Keywords</h3>
           <p className="mt-1 text-[13px] text-ink-3">
             {matched.length} of {match.keywords.length} found. Bars show how much weight the ad puts on each one.
           </p>
@@ -300,7 +300,7 @@ function KeywordGroup({
                   )}
                 >
                   <span className="font-medium text-ink">{k.term}</span>
-                  {k.required && <span className="rounded bg-critical/15 px-1 text-[10.5px] font-semibold tracking-wide text-critical uppercase">Req</span>}
+                  {k.required && <span className="rounded bg-critical/15 px-1 text-[10.5px] font-semibold text-critical">Req</span>}
                   {k.matchedVia && <span className="font-mono text-[11px] text-ink-3">≈ {k.matchedVia}</span>}
                   <WeightMeter weight={k.weight} />
                 </button>

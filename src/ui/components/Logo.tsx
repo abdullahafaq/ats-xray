@@ -1,33 +1,17 @@
 import { cn } from '../lib/cn'
 
 /** The mark: a document outline crossed by a glowing horizontal scan line. */
-export function LogoMark({ className, animated = false }: { className?: string; animated?: boolean }) {
-  return (
-    <svg viewBox="0 0 32 32" className={cn('shrink-0', className)} aria-hidden="true" fill="none">
-      <path
-        d="M9 4.5h10.5L25 10v16.5a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 8 26.5v-20.5A1.5 1.5 0 0 1 9 4.5Z"
-        stroke="currentColor"
-        strokeOpacity="0.85"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path d="M19.5 4.5V10H25" stroke="currentColor" strokeOpacity="0.85" strokeWidth="1.6" strokeLinejoin="round" />
-      <path d="M11.5 13.5h7M11.5 21.5h9M11.5 24.5h6" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.4" strokeLinecap="round" />
-      <g className={animated ? 'origin-center motion-safe:animate-[logo-scan_3.2s_var(--ease-in-out-strong)_infinite]' : undefined}>
-        <rect x="3" y="16.6" width="26" height="1.8" rx="0.9" fill="var(--color-accent)" />
-        <rect x="3" y="15.6" width="26" height="3.8" rx="1.9" fill="var(--color-accent)" opacity="0.22" />
-      </g>
-    </svg>
-  )
+/** The mark alone: the Swiss red square. */
+export function LogoMark({ className }: { className?: string; animated?: boolean }) {
+  return <span aria-hidden="true" className={cn('inline-block aspect-square bg-[var(--color-mark)]', className)} />
 }
 
+/** Wordmark: "ATS" over "X-Ray", hung beside a red square two lines tall. */
 export function Logo({ className }: { className?: string }) {
   return (
-    <span className={cn('inline-flex items-center gap-2 text-ink', className)}>
-      <LogoMark className="size-7" />
-      <span className="text-[15px] font-semibold tracking-[-0.01em]">
-        ATS <span className="text-accent">X-Ray</span>
-      </span>
+    <span className={cn('wordmark', className)} aria-label="ATS X-Ray">
+      <span aria-hidden="true">ATS</span>
+      <span aria-hidden="true">X-Ray</span>
     </span>
   )
 }

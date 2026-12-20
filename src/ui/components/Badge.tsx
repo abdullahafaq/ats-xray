@@ -27,7 +27,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex h-6 items-center gap-1 rounded-md border px-2 text-[12px] font-medium whitespace-nowrap',
+        'inline-flex h-6 items-center gap-1 px-2 text-[13px] font-medium whitespace-nowrap',
         TONE_BG[tone],
         className,
       )}
@@ -55,7 +55,7 @@ export function SeverityIcon({ severity, className }: { severity: Severity; clas
 
 export function Kbd({ children }: { children: ReactNode }) {
   return (
-    <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded border border-line-strong bg-raised px-1 font-mono text-[11px] text-ink-2">
+    <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded bg-raised px-1 font-mono text-[11px] text-ink-2">
       {children}
     </kbd>
   )

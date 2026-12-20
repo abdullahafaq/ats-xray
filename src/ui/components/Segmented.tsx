@@ -39,7 +39,7 @@ export function Segmented<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
-      className={cn('inline-flex items-center gap-0.5 rounded-[10px] border border-line bg-sunken p-0.5', className)}
+      className={cn('inline-flex items-center gap-0.5 rounded-[10px] bg-sunken p-0.5', className)}
     >
       {options.map((o, i) => {
         const active = o.value === value
@@ -58,7 +58,7 @@ export function Segmented<T extends string>({
             className={cn(
               'press inline-flex items-center gap-1.5 rounded-lg font-medium whitespace-nowrap',
               size === 'sm' ? 'h-7 px-2.5 text-[12.5px]' : 'h-8 px-3 text-[13px]',
-              active ? 'bg-raised text-ink shadow-[0_1px_0_0_var(--color-line-strong)_inset,0_1px_2px_rgb(0_0_0/0.2)]' : 'text-ink-3 hover:text-ink-2',
+              active ? 'bg-raised text-ink' : 'text-ink-3 hover:text-ink-2',
             )}
           >
             {o.icon}

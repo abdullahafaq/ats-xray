@@ -91,7 +91,7 @@ export function ResultsView({
   return (
     <PdfProvider data={result.data} isPdf={report.doc.fileKind === 'pdf'}>
       <div className="flex min-h-dvh flex-col print:hidden">
-        <header className="sticky top-0 z-30 border-b border-line bg-canvas/85 backdrop-blur">
+        <header className="sticky top-0 z-30 border-b border-line bg-canvas/85">
           <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-3 px-4">
             <button type="button" onClick={onReset} className="press shrink-0" aria-label="ATS X-Ray home">
               <Logo />
@@ -139,7 +139,7 @@ export function ResultsView({
                     aria-current={active ? 'page' : undefined}
                     className={cn(
                       'press flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[14px] transition-colors',
-                      active ? 'bg-raised text-ink shadow-[inset_2px_0_0_var(--color-accent)]' : 'text-ink-2 hover:bg-surface hover:text-ink',
+                      active ? 'bg-raised text-ink' : 'text-ink-2 hover:bg-surface hover:text-ink',
                     )}
                   >
                     <Icon className={cn('size-4', active ? 'text-accent' : 'text-ink-3')} />
@@ -164,7 +164,7 @@ export function ResultsView({
 
         <footer className="border-t border-line">
           <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-4 py-5 text-[12.5px] text-ink-3">
-            <span>ATS X-Ray · MIT licensed · No tracking, no uploads</span>
+            <span>ATS X-Ray is MIT licensed. No tracking, no uploads.</span>
             <a href="https://github.com/abdullahafaq/ats-xray" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink">
               <GithubIcon className="size-4" /> Source on GitHub
             </a>

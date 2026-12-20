@@ -9,7 +9,7 @@ export function ScanningView({ fileName, step, withJob }: { fileName: string; st
   const steps = withJob ? SCAN_STEPS : SCAN_STEPS.slice(0, -1)
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col items-center px-5 py-20 sm:flex-row sm:items-center sm:gap-14" aria-live="polite">
-      <div className="lightbox-grid relative h-72 w-52 shrink-0 overflow-hidden rounded-lg border border-line-strong bg-surface p-5">
+      <div className="lightbox-grid relative h-72 w-52 shrink-0 overflow-hidden rounded-lg bg-surface p-5">
         <div className="h-3 w-24 rounded bg-ink-3/40" />
         <div className="mt-2 h-2 w-16 rounded bg-ink-3/25" />
         {Array.from({ length: 12 }, (_, i) => (
@@ -23,12 +23,12 @@ export function ScanningView({ fileName, step, withJob }: { fileName: string; st
             animate={{ top: ['-15%', '95%', '-15%'] }}
             transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <div className="absolute top-1/2 h-px w-full bg-accent shadow-[0_0_12px_2px_var(--color-accent)]" />
+            <div className="absolute top-1/2 h-px w-full bg-accent" />
           </motion.div>
         )}
       </div>
       <div className="mt-10 w-full sm:mt-0">
-        <p className="font-mono text-[12px] tracking-wide text-ink-3 uppercase">Scanning</p>
+        <p className="font-mono text-[12px] text-ink-3">Scanning</p>
         <p className="mt-1 truncate text-[20px] font-medium text-ink">{fileName}</p>
         <ol className="mt-6 space-y-3">
           {steps.map((label, i) => {

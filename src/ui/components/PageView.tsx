@@ -37,7 +37,7 @@ export function PageView({
   return (
     <div
       ref={ref}
-      className={cn('relative w-full overflow-hidden rounded-[6px] bg-paper shadow-[0_1px_0_rgb(255_255_255/0.04)_inset,0_24px_60px_-24px_rgb(0_0_0/0.6),0_0_0_1px_var(--color-line)]', className)}
+      className={cn('relative w-full overflow-hidden rounded-[6px] bg-paper', className)}
       style={{ aspectRatio: `${page.width} / ${page.height}` }}
       role="img"
       aria-label={label ?? `Page ${page.index + 1}`}
@@ -118,7 +118,7 @@ export function SyntheticPage({ page, lines, faded }: { page: PageInfo; lines: L
       preserveAspectRatio="none"
       aria-hidden="true"
     >
-      <rect width={page.width} height={page.height} fill="#ffffff" />
+      <rect width={page.width} height={page.height} style={{ fill: 'var(--color-page)' }} />
       {onPage.map((l) => (
         <text
           key={l.index}
@@ -126,7 +126,7 @@ export function SyntheticPage({ page, lines, faded }: { page: PageInfo; lines: L
           y={l.y + l.height * 0.8}
           fontSize={l.fontSize}
           fontWeight={l.bold ? 700 : 400}
-          fill="#1b2430"
+          style={{ fill: 'var(--color-page-ink)' }}
           fontFamily="Inter Variable, Helvetica, Arial, sans-serif"
           textLength={l.width > 4 ? l.width : undefined}
           lengthAdjust="spacingAndGlyphs"

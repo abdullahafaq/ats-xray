@@ -33,7 +33,7 @@ export default function App() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5">
+      <header className="mx-auto flex h-20 w-full max-w-[1280px] items-center justify-between px-6">
         <Logo />
         <div className="flex items-center gap-1">
           <a href="https://github.com/abdullahafaq/ats-xray" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub" className="press rounded-lg p-2 text-ink-2 hover:text-ink">
@@ -57,7 +57,7 @@ export default function App() {
           />
         )}
       </main>
-      <footer className="mx-auto w-full max-w-6xl px-5 py-6 text-[12.5px] text-ink-3">
+      <footer className="mx-auto w-full max-w-[1280px] px-6 py-8 text-[14px] text-ink-3">
         ATS X-Ray is free and open source (MIT). No tracking. Your CV is processed only in this browser tab.
       </footer>
     </div>

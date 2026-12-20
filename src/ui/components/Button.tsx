@@ -12,18 +12,16 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANT: Record<Variant, string> = {
-  primary:
-    'bg-accent text-accent-ink font-semibold shadow-[var(--glow)] hover:brightness-110 disabled:opacity-50 disabled:shadow-none',
-  secondary:
-    'bg-raised text-ink border border-line-strong hover:border-[color-mix(in_oklab,var(--color-accent)_45%,transparent)] hover:bg-[color-mix(in_oklab,var(--color-raised)_80%,var(--color-accent)_6%)] disabled:opacity-50',
-  ghost: 'text-ink-2 hover:text-ink hover:bg-raised disabled:opacity-50',
-  danger: 'bg-[color-mix(in_oklab,var(--color-critical)_14%,transparent)] text-critical border border-[color-mix(in_oklab,var(--color-critical)_35%,transparent)] hover:bg-[color-mix(in_oklab,var(--color-critical)_22%,transparent)]',
+  primary: 'bg-ink text-canvas hover:bg-ink-2 disabled:opacity-50',
+  secondary: 'bg-raised text-ink hover:bg-sunken disabled:opacity-50',
+  ghost: 'text-ink-2 hover:text-ink underline-offset-[0.32em] hover:underline disabled:opacity-50',
+  danger: 'bg-critical text-canvas hover:bg-ink disabled:opacity-50',
 }
 
 const SIZE: Record<Size, string> = {
-  sm: 'h-8 px-3 text-[13px] gap-1.5 rounded-lg',
-  md: 'h-10 px-4 text-sm gap-2 rounded-[10px]',
-  lg: 'h-12 px-5 text-[15px] gap-2.5 rounded-xl',
+  sm: 'h-9 px-3 text-[14px] gap-1.5',
+  md: 'h-11 px-4 text-[15px] gap-2',
+  lg: 'h-[52px] px-6 text-[16px] gap-2.5',
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(

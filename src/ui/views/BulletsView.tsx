@@ -69,7 +69,7 @@ export function BulletsView({ report, onShowLine }: { report: Report; onShowLine
         </Card>
         <Card className="grid gap-5 p-5 sm:grid-cols-2">
           <div>
-            <div className="mb-2 text-[12px] font-medium tracking-wide text-ink-3 uppercase">Top opening verbs</div>
+            <div className="mb-2 text-[12px] font-medium text-ink-3">Top opening verbs</div>
             {stats.verbs.length === 0 ? (
               <p className="text-[13px] text-ink-3">No action verbs found.</p>
             ) : (
@@ -87,7 +87,7 @@ export function BulletsView({ report, onShowLine }: { report: Report; onShowLine
             )}
           </div>
           <div>
-            <div className="mb-2 text-[12px] font-medium tracking-wide text-ink-3 uppercase">Buzzwords</div>
+            <div className="mb-2 text-[12px] font-medium text-ink-3">Buzzwords</div>
             {stats.buzzwords.length === 0 ? (
               <p className="text-[13px] text-pass">None. Good.</p>
             ) : (

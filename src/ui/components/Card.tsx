@@ -36,7 +36,7 @@ export function ViewHeader({
 export function Stat({ label, value, hint, tone }: { label: string; value: ReactNode; hint?: ReactNode; tone?: string }) {
   return (
     <div className="min-w-0">
-      <div className="text-[12px] font-medium tracking-wide text-ink-3 uppercase">{label}</div>
+      <div className="text-[12px] font-medium text-ink-3">{label}</div>
       <div className={cn('mt-1 font-mono text-[22px] font-semibold tracking-tight tabular-nums', tone ?? 'text-ink')}>{value}</div>
       {hint && <div className="mt-0.5 text-[12px] text-ink-3">{hint}</div>}
     </div>
@@ -56,7 +56,7 @@ export function EmptyState({
 }) {
   return (
     <div className="panel flex flex-col items-center px-6 py-14 text-center">
-      <div className="mb-4 grid size-12 place-items-center rounded-xl border border-line bg-raised text-accent">{icon}</div>
+      <div className="mb-4 grid size-12 place-items-center rounded-xl bg-raised text-accent">{icon}</div>
       <h3 className="text-[17px] font-semibold text-ink">{title}</h3>
       {children && <div className="mt-2 max-w-md text-[14px] leading-relaxed text-ink-2">{children}</div>}
       {action && <div className="mt-6">{action}</div>}

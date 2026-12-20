@@ -70,7 +70,7 @@ export function HistoryView({
           {chronological.length > 1 && (
             <Card className="mb-5 flex flex-wrap items-center gap-6 p-5">
               <div>
-                <div className="text-[12px] font-medium tracking-wide text-ink-3 uppercase">Overall score over time</div>
+                <div className="text-[12px] font-medium text-ink-3">Overall score over time</div>
                 <div className="mt-1 font-mono text-[13px] text-ink-2">
                   {chronological[0]?.overall} → <span className="font-semibold text-ink">{chronological[chronological.length - 1]?.overall}</span>
                 </div>

@@ -95,7 +95,7 @@ export function TimelineView({ report, onShowLine }: { report: Report; onShowLin
                 key={`${b.pos.line}-${row}`}
                 type="button"
                 onClick={() => onShowLine(b.pos.line)}
-                className="group press absolute flex h-10 items-center overflow-hidden rounded-lg border border-[color-mix(in_oklab,var(--color-accent)_45%,transparent)] bg-[color-mix(in_oklab,var(--color-accent)_14%,var(--color-raised))] px-2.5 text-left hover:bg-[color-mix(in_oklab,var(--color-accent)_22%,var(--color-raised))]"
+                className="group press absolute flex h-10 items-center overflow-hidden rounded-lg border bg-[color-mix(in_oklab,var(--color-accent)_14%,var(--color-raised))] px-2.5 text-left hover:bg-[color-mix(in_oklab,var(--color-accent)_22%,var(--color-raised))]"
                 style={{ top: row * 56 + 8, left: `${x(b.start)}%`, width: `${Math.max(2.5, x(b.end) - x(b.start))}%` }}
                 aria-label={`${b.pos.title ?? 'Role'} at ${b.pos.company ?? 'unknown company'}, ${b.pos.dateText}. Show in X-Ray.`}
               >

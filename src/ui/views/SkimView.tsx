@@ -105,7 +105,7 @@ export function SkimView({ report }: { report: Report }) {
             />
           </div>
           {playing && (
-            <div className="absolute top-3 right-3 rounded-lg bg-[#05080d]/85 px-2.5 py-1.5 font-mono text-[13px] text-[#7df9ff] tabular-nums" role="timer" aria-live="off">
+            <div className="absolute top-3 right-3 rounded-lg bg-ink px-2.5 py-1.5 font-mono text-[13px] text-canvas tabular-nums" role="timer" aria-live="off">
               {((SKIM_MS - elapsed) / 1000).toFixed(1)}s
             </div>
           )}
@@ -174,7 +174,7 @@ function Heatmap({ page, zones, focus }: { page: PageInfo; zones: ZoneGeom[]; fo
           <stop offset="100%" stopColor="#ffd23d" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <rect width={W} height={H} fill="#05080d" opacity={0.28} />
+      <rect width={W} height={H} style={{ fill: 'var(--color-ink)' }} opacity={0.18} />
       {/* F-pattern baseline */}
       <ellipse cx={W * 0.42} cy={H * 0.08} rx={W * 0.48} ry={H * 0.07} fill="url(#skim-heat)" opacity={0.5} />
       <ellipse cx={W * 0.32} cy={H * 0.25} rx={W * 0.34} ry={H * 0.05} fill="url(#skim-heat)" opacity={0.3} />
@@ -188,8 +188,8 @@ function Heatmap({ page, zones, focus }: { page: PageInfo; zones: ZoneGeom[]; fo
       })}
       {focus && (
         <g style={{ transform: `translate(${focus.l.x + Math.min(focus.l.width, W * 0.5) / 2}px, ${focus.l.y + focus.l.height / 2}px)`, transition: 'transform 260ms cubic-bezier(0.23, 1, 0.32, 1)' }}>
-          <circle r={16} fill="none" stroke="#7df9ff" strokeWidth={1.4} />
-          <circle r={2.4} fill="#7df9ff" />
+          <circle r={16} fill="none" style={{ stroke: 'var(--color-accent)' }} strokeWidth={1.4} />
+          <circle r={2.4} style={{ fill: 'var(--color-accent)' }} />
         </g>
       )}
     </g>

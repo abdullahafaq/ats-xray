@@ -42,7 +42,7 @@ export function AutofillView({ report, onShowLine }: { report: Report; onShowLin
         <Stat label="Typed by hand" value={missing} tone={missing ? 'text-critical' : 'text-ink'} hint="not found" />
       </Card>
 
-      <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-[0_30px_80px_-40px_rgb(0_0_0/0.7)]">
+      <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl bg-surface">
         {/* faux browser chrome, deliberately generic */}
         <div className="flex items-center gap-3 border-b border-line bg-raised px-4 py-2.5">
           <div className="flex gap-1.5" aria-hidden="true">
@@ -50,15 +50,15 @@ export function AutofillView({ report, onShowLine }: { report: Report; onShowLin
             <span className="size-2.5 rounded-full bg-ink-3/40" />
             <span className="size-2.5 rounded-full bg-ink-3/40" />
           </div>
-          <div className="flex h-7 flex-1 items-center gap-2 rounded-md border border-line bg-sunken px-3 font-mono text-[11.5px] text-ink-3">
+          <div className="flex h-7 flex-1 items-center gap-2 rounded-md bg-sunken px-3 font-mono text-[11.5px] text-ink-3">
             <Lock className="size-3" aria-hidden="true" />
             careers.example-employer.com/apply
           </div>
         </div>
         <div className="px-6 py-6 sm:px-8">
-          <div className="text-[11.5px] font-medium tracking-wide text-ink-3 uppercase">Typical ATS application form</div>
+          <div className="text-[11.5px] font-medium text-ink-3">Typical ATS application form</div>
           <h3 className="mt-1 text-[20px] font-semibold tracking-tight text-ink">My Information</h3>
-          <div className="mt-3 flex items-center gap-2 rounded-lg border border-line bg-raised px-3 py-2 text-[12.5px] text-ink-2">
+          <div className="mt-3 flex items-center gap-2 rounded-lg bg-raised px-3 py-2 text-[12.5px] text-ink-2">
             <ScanLine className="size-4 text-accent" aria-hidden="true" />
             Autofilled from <span className="truncate font-mono text-ink">{report.doc.fileName}</span>
           </div>

@@ -5,8 +5,9 @@ export type Theme = 'light' | 'dark'
 
 const isTheme = (v: unknown): v is Theme => v === 'light' || v === 'dark'
 
+/** Paper is the default stock; dark is an explicit choice or the OS asking for it. */
 function systemTheme(): Theme {
-  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
 /** Respects the OS preference until the user picks a theme, then remembers it. */
@@ -16,9 +17,9 @@ export function useTheme() {
   const theme = stored ?? system
 
   useEffect(() => {
-    const mq = window.matchMedia?.('(prefers-color-scheme: light)')
+    const mq = window.matchMedia?.('(prefers-color-scheme: dark)')
     if (!mq) return
-    const on = () => setSystem(mq.matches ? 'light' : 'dark')
+    const on = () => setSystem(mq.matches ? 'dark' : 'light')
     mq.addEventListener('change', on)
     return () => mq.removeEventListener('change', on)
   }, [])
@@ -26,7 +27,7 @@ export function useTheme() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     const meta = document.querySelector('meta[name="theme-color"]')
-    meta?.setAttribute('content', theme === 'dark' ? '#05080d' : '#f4f6f9')
+    meta?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--color-canvas').trim() || '#f7f6f2')
   }, [theme])
 
   const toggle = useCallback(() => {

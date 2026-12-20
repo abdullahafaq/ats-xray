@@ -4,21 +4,22 @@ import type { BulletFlag, IssueCategory, KeywordKind, SectionKind, Severity } fr
  * Section colours for the X-Ray overlay. Mid-tone hues that read on both the
  * white paper render and the dark film render.
  */
+/** Section hues come from the theme's categorical set (index.css), so they follow light and dark. */
 export const SECTION_COLOR: Record<SectionKind, string> = {
-  contact: '#16b8c8',
-  summary: '#6f7fff',
-  experience: '#e3a21a',
-  education: '#1fb57c',
-  skills: '#e2559a',
-  projects: '#f07a3c',
-  certifications: '#8cbf26',
-  awards: '#cfa600',
-  publications: '#2f9bd6',
-  volunteering: '#2bb3a0',
-  languages: '#a06bff',
-  interests: '#8592a3',
-  references: '#8592a3',
-  other: '#7b8794',
+  contact: 'var(--color-cat-1)',
+  summary: 'var(--color-cat-2)',
+  experience: 'var(--color-cat-3)',
+  education: 'var(--color-cat-4)',
+  skills: 'var(--color-cat-5)',
+  projects: 'var(--color-cat-6)',
+  certifications: 'var(--color-cat-4)',
+  awards: 'var(--color-cat-3)',
+  publications: 'var(--color-cat-2)',
+  volunteering: 'var(--color-cat-6)',
+  languages: 'var(--color-cat-5)',
+  interests: 'var(--color-cat-7)',
+  references: 'var(--color-cat-7)',
+  other: 'var(--color-cat-7)',
 }
 
 export const SECTION_LABEL: Record<SectionKind, string> = {

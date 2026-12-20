@@ -112,7 +112,7 @@ export function XRayView({ report, focusLine }: { report: Report; focusLine: num
         <InsightTile icon={<FileText className="size-4" />} label="Lines extracted" value={String(doc.lines.length)} tone="neutral" />
       </div>
 
-      <p className={cn('mb-5 rounded-xl border px-4 py-3 text-[14px] leading-relaxed', scrambled ? 'border-[color-mix(in_oklab,var(--color-critical)_30%,transparent)] bg-[color-mix(in_oklab,var(--color-critical)_7%,transparent)] text-ink' : doc.layout.columns > 1 ? 'border-[color-mix(in_oklab,var(--color-warning)_30%,transparent)] bg-[color-mix(in_oklab,var(--color-warning)_6%,transparent)] text-ink-2' : 'border-line bg-surface text-ink-2')}>
+      <p className={cn('mb-5 border-l-4 px-4 py-3 text-[15px] leading-relaxed', scrambled ? 'border-critical bg-raised text-ink' : doc.layout.columns > 1 ? 'border-warning bg-raised text-ink-2' : 'border-pass bg-raised text-ink-2')}>
         {scrambled ? (
           <>
             <strong className="font-semibold text-critical">The ATS reads your columns as one jumbled stream.</strong>{' '}
@@ -200,7 +200,7 @@ export function XRayView({ report, focusLine }: { report: Report; focusLine: num
               />
             </div>
             {textMode === 'raw' ? (
-              <pre className="scroll-thin max-h-[min(70dvh,760px)] overflow-auto p-4 font-mono text-[12px] leading-[1.7] whitespace-pre-wrap text-ink-2">
+              <pre className="scroll-thin max-h-[min(70dvh,760px)] overflow-auto p-4 font-code text-[12px] leading-[1.7] whitespace-pre-wrap text-ink-2">
                 {doc.atsText || '(no text extracted)'}
               </pre>
             ) : (
@@ -231,7 +231,7 @@ function InsightTile({ icon, label, value, tone }: { icon: ReactNode; label: str
   const color = tone === 'neutral' ? 'text-ink' : tone === 'critical' ? 'text-critical' : tone === 'warning' ? 'text-warning' : 'text-pass'
   return (
     <Card className="flex items-center gap-3 px-4 py-3">
-      <span className="grid size-8 place-items-center rounded-lg border border-line bg-raised text-ink-2">{icon}</span>
+      <span className="grid size-8 place-items-center rounded-lg bg-raised text-ink-2">{icon}</span>
       <div className="min-w-0">
         <div className="text-[12px] text-ink-3">{label}</div>
         <div className={cn('font-mono text-[18px] font-semibold tabular-nums', color)}>{value}</div>
@@ -277,7 +277,7 @@ function TextRow({
       >
         <span className="w-7 shrink-0 pt-px text-right font-mono text-[11px] text-ink-3 tabular-nums">{position + 1}</span>
         <span className="mt-[7px] size-1.5 shrink-0 rounded-full" style={{ background: SECTION_COLOR[kind] }} aria-hidden="true" />
-        <span className={cn('min-w-0 font-mono text-[12.5px] leading-[1.6] break-words', active ? 'text-ink' : 'text-ink-2', line.bold && 'font-semibold')}>
+        <span className={cn('min-w-0 font-code text-[12.5px] leading-[1.6] break-words', active ? 'text-ink' : 'text-ink-2', line.bold && 'font-semibold')}>
           {line.text}
         </span>
         {jump && (
@@ -368,7 +368,7 @@ function XRayStage({
               else pageRefs.delete(page.index)
             }}
           >
-            {doc.pages.length > 1 && <div className="mb-1.5 font-mono text-[11px] text-ink-3">PAGE {page.index + 1}</div>}
+            {doc.pages.length > 1 && <div className="mb-1.5 font-mono text-[11px] text-ink-3">Page {page.index + 1}</div>}
             <PageView
               page={page}
               lines={doc.lines}
@@ -487,7 +487,7 @@ function PageOverlay({
                   fontSize={rank > 99 ? 4.6 : 5.4}
                   fontFamily="JetBrains Mono Variable, monospace"
                   fontWeight={700}
-                  fill={jump ? '#fff' : '#7df9ff'}
+                  style={{ fill: jump ? 'var(--color-paper)' : 'var(--color-accent-ink)' }}
                 >
                   {rank}
                 </text>
@@ -579,7 +579,7 @@ function RobotLayer({
                   textAnchor="end"
                   fontSize={4.2}
                   fontFamily="JetBrains Mono Variable, monospace"
-                  fill={jump ? '#ff5d6c' : '#3f6b78'}
+                  style={{ fill: jump ? 'var(--color-critical)' : 'var(--color-ink-3)' }}
                 >
                   {(order.rankByIndex.get(l.index) ?? 0) + 1}
                 </text>
@@ -588,7 +588,7 @@ function RobotLayer({
                   y={l.y + l.height * 0.78}
                   fontSize={Math.max(5, l.height * 0.78)}
                   fontFamily="JetBrains Mono Variable, monospace"
-                  fill={jump ? '#ff8a95' : '#7df9ff'}
+                  style={{ fill: jump ? 'var(--color-critical)' : 'var(--color-accent)' }}
                   fillOpacity={0.92}
                   textLength={l.width > 4 ? l.width : undefined}
                   lengthAdjust="spacingAndGlyphs"
@@ -599,7 +599,7 @@ function RobotLayer({
             )
           })}
         </svg>
-        <div className="absolute top-2 left-2 rounded bg-[#7df9ff]/10 px-1.5 py-0.5 font-mono text-[10px] tracking-wider text-[#7df9ff]">ATS VIEW</div>
+        <div className="absolute top-2 left-2 bg-accent px-1.5 py-0.5 text-[11px] font-medium text-accent-ink">ATS view</div>
       </div>
 
       {/* scan line + handle */}
@@ -621,7 +621,7 @@ function RobotLayer({
           aria-valuenow={Math.round(wipe * 100)}
           aria-valuetext={`${Math.round(wipe * 100)}% of the page shown as extracted text`}
           onKeyDown={onKeyDown}
-          className="absolute top-1/2 left-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#7df9ff]/60 bg-[#05080d] text-[#7df9ff] shadow-[0_0_0_4px_rgb(125_249_255/0.12),0_0_24px_rgb(125_249_255/0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7df9ff]"
+          className="absolute top-1/2 left-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#7df9ff]/60 bg-[#05080d] text-[#7df9ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7df9ff]"
         >
           <MoveHorizontal className="size-4" aria-hidden="true" />
         </div>
@@ -660,7 +660,7 @@ function DocxStructure({
             <section key={`${s.kind}-${s.startLine}`} className="px-4 py-4">
               <div className="mb-2 flex items-center gap-2">
                 <span className="size-2.5 rounded-[3px]" style={{ background: SECTION_COLOR[s.kind] }} />
-                <span className="text-[12px] font-semibold tracking-wide text-ink uppercase">{SECTION_LABEL[s.kind]}</span>
+                <span className="text-[12px] font-semibold text-ink">{SECTION_LABEL[s.kind]}</span>
                 {s.heading && <span className="truncate font-mono text-[12px] text-ink-3">“{s.heading}”</span>}
                 {!s.standardHeading && s.heading && <Badge tone="warning">Non-standard heading</Badge>}
               </div>
@@ -674,7 +674,7 @@ function DocxStructure({
                     onMouseLeave={() => onHover(null)}
                     onClick={() => onSelect(l.index)}
                     className={cn(
-                      'block w-full rounded px-2 py-0.5 text-left font-mono text-[12.5px] leading-[1.6] text-ink-2 hover:bg-raised',
+                      'block w-full rounded px-2 py-0.5 text-left font-code text-[12.5px] leading-[1.6] text-ink-2 hover:bg-raised',
                       active === l.index && 'bg-accent-soft text-ink',
                       l.bold && 'font-semibold',
                     )}
