@@ -161,5 +161,6 @@ so it works under `/ats-xray/` on any sub-path. The main copy is https://tools.i
 (the canonical URL in `index.html`): the tools.iabd.dev site fetches this repository's `main`,
 runs `npm ci && npm run build` and serves `dist/`, each time that site deploys. Two rules keep that
 working: the build must stay `npm ci && npm run build` → `dist/`, and it must load nothing from
-other domains. The `deploy.yml` workflow also publishes every push to `main` to GitHub Pages, as a
-mirror.
+other domains. The old address, `abdullahafaq.github.io/ats-xray`, now only redirects there: `deploy.yml`
+publishes `pages-redirect/` (an `index.html` and `404.html` that forward to tools.iabd.dev and
+keep the `#/route`).

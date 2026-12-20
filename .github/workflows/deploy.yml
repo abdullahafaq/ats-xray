@@ -1,5 +1,9 @@
 name: Deploy to GitHub Pages
 
+# The app lives at https://tools.iabd.dev/ats-xray/ (built from this repo's main there).
+# GitHub Pages only serves a redirect to it (pages-redirect/), keeping the #/route.
+# CI (ci.yml) still tests and builds the app on every push and pull request.
+
 on:
   push:
     branches: [main]
@@ -15,7 +19,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build
+    name: Package redirect
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -24,28 +28,13 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
       - name: Configure Pages
         uses: actions/configure-pages@v6
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Test
-        run: npm test
-
-      - name: Build
-        run: npm run build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: pages-redirect
 
   deploy:
     name: Deploy
