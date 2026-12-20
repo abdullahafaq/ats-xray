@@ -112,11 +112,16 @@ export function XRayView({ report, focusLine }: { report: Report; focusLine: num
         <InsightTile icon={<FileText className="size-4" />} label="Lines extracted" value={String(doc.lines.length)} tone="neutral" />
       </div>
 
-      <p className={cn('mb-5 rounded-xl border px-4 py-3 text-[14px] leading-relaxed', scrambled ? 'border-[color-mix(in_oklab,var(--color-critical)_30%,transparent)] bg-[color-mix(in_oklab,var(--color-critical)_7%,transparent)] text-ink' : 'border-line bg-surface text-ink-2')}>
+      <p className={cn('mb-5 rounded-xl border px-4 py-3 text-[14px] leading-relaxed', scrambled ? 'border-[color-mix(in_oklab,var(--color-critical)_30%,transparent)] bg-[color-mix(in_oklab,var(--color-critical)_7%,transparent)] text-ink' : doc.layout.columns > 1 ? 'border-[color-mix(in_oklab,var(--color-warning)_30%,transparent)] bg-[color-mix(in_oklab,var(--color-warning)_6%,transparent)] text-ink-2' : 'border-line bg-surface text-ink-2')}>
         {scrambled ? (
           <>
             <strong className="font-semibold text-critical">The ATS reads your columns as one jumbled stream.</strong>{' '}
             Turn on <em className="not-italic text-ink">Reading order</em> and follow the numbers: every red segment is a jump a parser makes across your layout.
+          </>
+        ) : doc.layout.columns > 1 ? (
+          <>
+            <strong className="font-semibold text-warning">Stored in order, but still risky.</strong> This file keeps its columns in sequence, yet many ATSs read
+            straight across the page line by line, which would splice your sidebar into your main content.
           </>
         ) : (
           <>
