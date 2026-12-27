@@ -11,6 +11,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 - A CV made by another tool on the same site (Shortlist on tools.iabd.dev) can open here already
   loaded and checked. It is handed over inside the browser, opened once and deleted.
+- Where the site around the app has its own Cmd+K menu (tools.iabd.dev), the app offers its actions to it and shows a button for
+  it. Nothing changes anywhere else, and nothing is sent.
 
 ### Changed
 

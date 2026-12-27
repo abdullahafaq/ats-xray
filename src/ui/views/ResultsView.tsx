@@ -1,3 +1,5 @@
+import { SiteMenuButton } from '../components/SiteMenuButton'
+import { useSiteActions } from '../hooks/useSiteMenu'
 import { Download, Moon, Plus, Printer, Sun, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Report } from '../../engine/types'
@@ -79,6 +81,15 @@ export function ResultsView({
     }
   })()
 
+  const savePlainText = () => downloadText(`${baseName(report.doc.fileName)}-ats-text.txt`, report.doc.visualText)
+  useSiteActions([
+    { label: 'Check another CV', words: 'new scan upload start again', run: onReset },
+    { label: 'Print or save the report as PDF', words: 'download export', run: () => window.print() },
+    { label: 'Download the plain text', words: 'export txt what the ats reads', run: savePlainText },
+    ...NAV_ITEMS.filter((n) => n.id !== route.view).map((n) => ({ label: `Go to ${n.label}`, run: () => navigate(n.id) })),
+    { label: theme === 'dark' ? 'Use light mode' : 'Use dark mode', words: 'theme', run: onToggleTheme },
+  ])
+
   const s = report.score
   return (
     <PdfProvider data={result.data} isPdf={report.doc.fileKind === 'pdf'}>
@@ -96,7 +107,7 @@ export function ResultsView({
               </IconButton>
               <IconButton
                 label="Download the plain text the ATS reads"
-                onClick={() => downloadText(`${baseName(report.doc.fileName)}-ats-text.txt`, report.doc.visualText)}
+                onClick={savePlainText}
                 className="max-md:hidden"
               >
                 <Download className="size-[18px]" />
@@ -104,6 +115,7 @@ export function ResultsView({
               <IconButton label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} onClick={onToggleTheme}>
                 {theme === 'dark' ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
               </IconButton>
+              <SiteMenuButton />
               <Button variant="primary" size="sm" icon={<Plus className="size-4" aria-hidden />} onClick={onReset} className="ml-1">
                 New scan
               </Button>
