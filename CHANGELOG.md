@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Changed
+
+- Production builds no longer include a source map. The code is all here on GitHub, and the map was 2.8 MB.
+
 ## [1.0.0] - 2026-12-20
 
 First public release.

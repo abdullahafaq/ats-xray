@@ -38,7 +38,6 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), contentSecurityPolicy()],
   build: {
     target: 'es2022',
-    sourcemap: true,
   },
   test: {
     globals: true,
