@@ -7,6 +7,11 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- A CV made by another tool on the same site (Shortlist on tools.iabd.dev) can open here already
+  loaded and checked. It is handed over inside the browser, opened once and deleted.
+
 ### Changed
 
 - Production builds no longer include a source map. The code is all here on GitHub, and the map was 2.8 MB.

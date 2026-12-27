@@ -4,7 +4,7 @@
 never uploaded, stored on a server, shared or sold. There is no account, no analytics, no cookies and
 no tracking.
 
-Last updated: 20 December 2026.
+Last updated: 28 December 2026.
 
 ## What happens to your CV
 
@@ -12,6 +12,12 @@ Last updated: 20 December 2026.
 2. ATS X-Ray parses it on your device: pdf.js for PDFs (in a web worker bundled with the app) and
    JSZip for Word documents.
 3. The analysis runs in the same browser tab. The results are shown to you and nowhere else.
+
+If you come from another tool on the same site that made your CV, such as
+[Shortlist](https://tools.iabd.dev/shortlist/), step 1 is done for you: that page leaves the file, and
+the job ad if you added one, in your browser's own storage (IndexedDB), and ATS X-Ray picks it up and
+deletes it in the same step. It is never part of the address, it can be opened once, and it is refused
+if it is more than two minutes old.
 
 At no point is the file, the extracted text or the job ad sent over the network. There is no server
 that could receive it: ATS X-Ray is a set of static files.

@@ -18,6 +18,9 @@ const PAID = [
   ['Unlimited rescans and history', 'Paid plans'],
 ] as const
 
+/** On a phone the message is below the upload box, so bring it into view. */
+const showOnScreen = (el: HTMLElement | null) => el?.scrollIntoView({ block: 'center' })
+
 export function LandingView({
   onFile,
   onSample,
@@ -158,7 +161,7 @@ export function LandingView({
         </div>
 
         {error && (
-          <div role="alert" className="mt-4 rounded-2xl bg-critical/10 px-5 py-4">
+          <div ref={showOnScreen} role="alert" className="mt-4 rounded-2xl bg-critical/10 px-5 py-4">
             <p className="font-semibold text-ink">{error.title}</p>
             <p className="mt-1 text-[15px] text-ink-2">{error.message}</p>
             <p className="mt-1 text-[14px] text-ink-3">{error.hint}</p>

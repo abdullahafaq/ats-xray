@@ -1,9 +1,10 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { GithubIcon, Logo } from './ui/components/Logo'
 import { IconButton } from './ui/components/Button'
 import { Moon, Sun } from 'lucide-react'
 import { clearHash } from './ui/hooks/useHashRoute'
 import { useTheme } from './ui/hooks/useTheme'
+import { HANDOVER_HASH, takeHandover } from './ui/lib/handover'
 import { useScan } from './ui/state/scan'
 import { LandingView } from './ui/views/LandingView'
 import { ResultsView } from './ui/views/ResultsView'
@@ -11,10 +12,17 @@ import { ScanningView } from './ui/views/ScanningView'
 
 const SAMPLE_URL = './samples/sample-cv.pdf'
 
+const HANDOVER_LOST = {
+  title: 'Your CV didn’t come across',
+  message: 'It waits for two minutes and opens once, then it’s deleted.',
+  hint: 'Go back and press the button again, or download your CV and choose it here.',
+}
+
 export default function App() {
   const { state, scan, reset, replaceReport } = useScan()
   const { theme, toggle } = useTheme()
   const [jobDescription, setJobDescription] = useState('')
+  const [handoverLost, setHandoverLost] = useState(false)
 
   const onFile = useCallback((file: File) => void scan(file, jobDescription), [scan, jobDescription])
   const onSample = useCallback(async () => {
@@ -22,8 +30,19 @@ export default function App() {
     const blob = await res.blob()
     void scan(new File([blob], 'Alex-Morgan-CV.pdf', { type: 'application/pdf' }), jobDescription)
   }, [scan, jobDescription])
+  // A CV made by another page of this site, waiting in this browser.
+  useEffect(() => {
+    if (window.location.hash !== HANDOVER_HASH) return
+    clearHash() // First, so a reload or Back never asks for it again.
+    void takeHandover().then((h) => {
+      if (!h) return setHandoverLost(true)
+      setJobDescription(h.job)
+      void scan(h.file, h.job)
+    })
+  }, [scan])
   const onReset = useCallback(() => {
     clearHash()
+    setHandoverLost(false)
     reset()
   }, [reset])
 
@@ -55,7 +74,7 @@ export default function App() {
             onSample={onSample}
             jobDescription={jobDescription}
             onJobDescription={setJobDescription}
-            error={state.status === 'error' ? state : null}
+            error={state.status === 'error' ? state : handoverLost && state.status === 'idle' ? HANDOVER_LOST : null}
           />
         )}
       </main>
