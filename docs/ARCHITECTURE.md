@@ -164,3 +164,16 @@ working: the build must stay `npm ci && npm run build` → `dist/`, and it must 
 other domains. The old address, `abdullahafaq.github.io/ats-xray`, now only redirects there: `deploy.yml`
 publishes `pages-redirect/` (an `index.html` and `404.html` that forward to tools.iabd.dev and
 keep the `#/route`).
+
+## Living inside another site
+
+ATS X-Ray works on its own. A site that hosts it next to other tools may add a menu to the page, and the two then talk through
+events on `window` (`src/ui/hooks/useSiteMenu.ts`):
+
+| Event | From | Meaning |
+| --- | --- | --- |
+| `tools:ready` | site | There is a menu. Its shortcut is in `data-tools-menu` on `<html>`. The app shows a button for it. |
+| `tools:actions` | site | The menu is opening. The app adds `{ label, words?, run }` for each thing it can do to the array in `detail`. |
+| `tools:menu` | app | The button was pressed: open the menu. |
+
+Action labels never contain anything from the CV.

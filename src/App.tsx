@@ -1,8 +1,10 @@
 import { useCallback, useState } from 'react'
 import { GithubIcon, Logo } from './ui/components/Logo'
 import { IconButton } from './ui/components/Button'
+import { SiteMenuButton } from './ui/components/SiteMenuButton'
 import { Moon, Sun } from 'lucide-react'
 import { clearHash } from './ui/hooks/useHashRoute'
+import { useSiteActions } from './ui/hooks/useSiteMenu'
 import { useTheme } from './ui/hooks/useTheme'
 import { useScan } from './ui/state/scan'
 import { LandingView } from './ui/views/LandingView'
@@ -27,6 +29,16 @@ export default function App() {
     reset()
   }, [reset])
 
+  useSiteActions(
+    state.status === 'results' || state.status === 'scanning'
+      ? []
+      : [
+          { label: 'Choose a CV to check', words: 'upload open pdf word resume', run: () => document.querySelector<HTMLInputElement>('input[type="file"]')?.click() },
+          { label: 'Try a sample CV', words: 'example demo', run: () => void onSample() },
+          { label: theme === 'dark' ? 'Use light mode' : 'Use dark mode', words: 'theme', run: toggle },
+        ],
+  )
+
   if (state.status === 'results') {
     return <ResultsView result={state.result} onReset={onReset} onReport={replaceReport} theme={theme} onToggleTheme={toggle} />
   }
@@ -43,6 +55,7 @@ export default function App() {
           <IconButton label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} onClick={toggle}>
             {theme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </IconButton>
+          <SiteMenuButton />
         </div>
         </div>
       </header>
