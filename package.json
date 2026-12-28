@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "jszip": "^3.10.2",
-    "lucide-react": "^1.94.0",
+    "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
